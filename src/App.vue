@@ -2,80 +2,25 @@
   <div class="app">
     <header class="header">
       <div class="brand">
-        <h1>中国电视台</h1>
-        <p v-if="activeSourceLabel" class="source-info" :title="activeSourceUrl">
-          {{ activeSourceLabel }}
-          <span v-if="channels.length"> · {{ channels.length }} 频道</span>
-        </p>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M9 10l6 2.5L9 15z"/></svg>
+        </span>
+        <h1>CQ TV</h1>
+        <span class="brand-caption">电视直播</span>
       </div>
+      <span class="header-meta" v-if="channels.length">{{ channels.length }} 个频道</span>
     </header>
 
-    <div class="main">
-      <section v-if="!listLoading && !listError" class="channel-section">
-        <div class="channel-toolbar">
-          <label class="search-box">
-            <input
-              v-model.trim="searchQuery"
-              type="search"
-              class="search-input"
-              placeholder="搜索频道"
-              enterkeyhint="search"
-              autocomplete="off"
-              aria-label="搜索频道"
-            />
-          </label>
-
-          <div class="category-tabs" role="tablist" aria-label="频道分类">
-            <button
-              v-for="cat in categories"
-              :key="cat.value"
-              type="button"
-              class="category-tab"
-              :class="{ active: activeCategory === cat.value }"
-              role="tab"
-              :aria-selected="activeCategory === cat.value"
-              @click="activeCategory = cat.value"
-            >
-              {{ cat.label }}
-            </button>
-          </div>
+    <main class="main">
+      <section class="player-section" aria-label="直播播放器">
+        <div v-if="listLoading" class="status player-placeholder" role="status">
+          <div class="status-spinner" aria-hidden="true"></div>
+          <p>加载频道列表中…</p>
         </div>
-
-        <div v-if="filteredChannels.length" class="channel-list">
-          <button
-            v-for="channel in filteredChannels"
-            :key="channel.name + channel.url"
-            type="button"
-            class="channel-item"
-            :class="{ active: currentChannel?.url === channel.url }"
-            @click="playChannel(channel)"
-          >
-            <ChannelLogo :name="channel.name" />
-            <span class="channel-name">{{ channel.name }}</span>
-            <span
-              v-if="currentChannel?.url === channel.url"
-              class="live-dot"
-              aria-hidden="true"
-            ></span>
-          </button>
+        <div v-else-if="listError" class="status status-error player-placeholder" role="alert">
+          <strong>频道加载失败</strong><p>{{ listError }}</p>
         </div>
-        <div v-else class="empty-hint">没有找到匹配的频道</div>
-      </section>
-
-      <section class="player-section">
-        <div v-if="listLoading" class="status">
-          <div class="status-spinner"></div>
-          <p>加载频道列表中...</p>
-        </div>
-        <div v-else-if="listError" class="status status-error">{{ listError }}</div>
         <template v-else-if="currentChannel">
-          <div class="now-playing">
-            <ChannelLogo :name="currentChannel.name" class="now-logo" />
-            <div class="now-text">
-              <span class="now-label"><span class="live-badge">直播</span>正在播放</span>
-              <span class="now-name">{{ currentChannel.name }}</span>
-            </div>
-          </div>
           <div class="player-shell">
             <div class="player-container">
               <Player
@@ -85,10 +30,61 @@
               />
             </div>
           </div>
+          <div class="now-playing">
+            <ChannelLogo :name="currentChannel.name" class="now-logo" />
+            <div class="now-text">
+              <span class="now-name">{{ displayName(currentChannel.name) }}</span>
+              <span class="now-label">当前频道 · {{ categoryLabel(currentChannel.category) }}</span>
+            </div>
+            <span class="live-badge"><span aria-hidden="true"></span>直播</span>
+          </div>
         </template>
-        <div v-else class="status">请选择频道</div>
+        <div v-else class="status player-placeholder">请选择频道</div>
       </section>
-    </div>
+
+      <section v-if="!listLoading && !listError" class="channel-section" aria-labelledby="channel-heading">
+        <div class="channel-toolbar">
+          <div class="section-heading">
+            <h2 id="channel-heading">电视频道</h2>
+            <span>{{ displayChannels.length }} 个</span>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input v-model.trim="searchQuery" type="search" class="search-input"
+              placeholder="搜索频道名称" enterkeyhint="search" autocomplete="off" aria-label="搜索频道" />
+            <button v-if="searchQuery" type="button" class="clear-search" aria-label="清空搜索" @click="searchQuery = ''">×</button>
+          </div>
+          <div class="category-tabs" role="group" aria-label="频道分类">
+            <button v-for="cat in categories" :key="cat.value" type="button"
+              class="category-tab" :class="{ active: activeCategory === cat.value }"
+              :aria-pressed="activeCategory === cat.value" @click="activeCategory = cat.value">
+              {{ cat.label }}
+            </button>
+          </div>
+        </div>
+
+        <div v-if="displayChannels.length" class="channel-list">
+          <button v-for="channel in displayChannels" :key="channel.name + channel.url" type="button"
+            class="channel-item" :class="{ active: currentChannel?.url === channel.url }"
+            :aria-pressed="currentChannel?.url === channel.url" @click="playChannel(channel)">
+            <ChannelLogo :name="channel.name" />
+            <span class="channel-copy">
+              <span class="channel-name">{{ displayName(channel.name) }}</span>
+              <span class="channel-subtitle">{{ currentChannel?.url === channel.url ? '当前频道' : categoryLabel(channel.category) }}</span>
+            </span>
+            <svg v-if="currentChannel?.url === channel.url" class="selected-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8v4m4-8v12m4-10v8m4-6v4"/></svg>
+          </button>
+        </div>
+        <div v-else class="empty-hint" role="status">
+          <strong>未找到相关频道</strong><p>试试其他名称或切换分类。</p>
+          <button v-if="searchQuery" class="text-button" type="button" @click="searchQuery = ''">清空搜索</button>
+        </div>
+        <details v-if="activeSourceLabel" class="source-info">
+          <summary>频道来源</summary>
+          <p :title="activeSourceUrl">{{ activeSourceLabel }} · {{ channels.length }} 频道</p>
+        </details>
+      </section>
+    </main>
   </div>
 </template>
 
@@ -280,4 +276,25 @@ onMounted(async () => {
 function playChannel(channel) {
   currentChannel.value = channel
 }
+
+/* Presentation only: keep the original playlist and current channel untouched. */
+const cctvNames = ['综合', '财经', '综艺', '中文国际', '体育', '电影', '国防军事', '电视剧', '纪录', '科教', '戏曲', '社会与法', '新闻', '少儿', '音乐', '奥林匹克', '农业农村']
+const channelCollator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' })
+
+function displayName(name) {
+  const match = name.trim().match(/^CCTV[-\s]?(\d{1,2})(\+)?$/i)
+  if (!match) return name
+  const number = Number(match[1])
+  if (match[2]) return number === 5 ? 'CCTV-5+ 体育赛事' : name
+  return cctvNames[number - 1] ? 'CCTV-' + number + ' ' + cctvNames[number - 1] : name
+}
+
+function categoryLabel(category) {
+  return categories.find(cat => cat.value === category)?.label || '其他频道'
+}
+
+const displayChannels = computed(() => [...filteredChannels.value].sort((a, b) =>
+  channelCollator.compare(a.name, b.name)
+))
+
 </script>

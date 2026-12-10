@@ -2,12 +2,12 @@
   <div class="player-wrap">
     <video ref="videoRef" controls autoplay muted playsinline></video>
 
-    <div v-if="status === 'loading'" class="player-overlay">
+    <div v-if="status === 'loading'" class="player-overlay" role="status">
       <div class="spinner"></div>
       <p>加载中...</p>
     </div>
 
-    <div v-else-if="status === 'error'" class="player-overlay">
+    <div v-else-if="status === 'error'" class="player-overlay" role="alert">
       <p class="error-text">{{ errorMessage }}</p>
       <button type="button" class="retry-btn" @click="retry">重试</button>
     </div>
@@ -218,8 +218,9 @@ onUnmounted(() => {
   border: 1px solid #555;
   background: #1a1a1a;
   color: #fff;
-  border-radius: 2px;
-  padding: 8px 18px;
+  border-radius: 10px;
+  padding: 10px 18px;
+  min-height: 44px;
   font-family: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -231,7 +232,7 @@ onUnmounted(() => {
 }
 
 .retry-btn:focus-visible {
-  outline: 1px solid #aaa;
+  outline: 2px solid #93c5fd;
   outline-offset: 2px;
 }
 
@@ -239,7 +240,7 @@ onUnmounted(() => {
   width: 28px;
   height: 28px;
   border: 2px solid #333;
-  border-top-color: #ccc;
+  border-top-color: #93c5fd;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
