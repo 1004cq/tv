@@ -5,9 +5,16 @@ on:
     # 每天 03:00 UTC（北京时间 11:00）
     - cron: '0 3 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Discover candidates only, or generate approved playlist
+        type: choice
+        options: [discover, generate]
+        default: discover
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -20,14 +27,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Generate best.m3u
         id: generate
+        env:
+          GEN_MODE: ${{ inputs.mode || 'generate' }}
         run: |
           set -euo pipefail
           echo "::group::Running server/generate.js"
-          node server/generate.js
+          if [ "$GEN_MODE" = "discover" ]; then
+            node server/generate.js --discover-only
+          else
+            node server/generate.js
+          fi
           echo "::endgroup::"
 
           if [ ! -f best.m3u ]; then
@@ -48,7 +61,17 @@ jobs:
 
           echo "channels=${channels}" >> "$GITHUB_OUTPUT"
 
+      - name: Upload source candidate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-audit
+          path: source-audit.json
+          retention-days: 7
+          if-no-files-found: warn
+
       - name: Commit only when content changed
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'generate'
         run: |
           set -euo pipefail
           git config user.email "github-actions[bot]@users.noreply.github.com"

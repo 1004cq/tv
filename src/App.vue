@@ -96,7 +96,7 @@
           </div>
           <div v-else-if="listError" class="empty-hint"><UiIcon name="alert" /><strong>频道列表暂不可用</strong><button class="text-button" type="button" @click="reloadPage">重新加载</button></div>
           <div v-else-if="visibleChannels.length" class="channel-list">
-            <article v-for="channel in visibleChannels" :key="channel.name + channel.url" :class="['channel-card', { 'is-active': currentChannel?.url === channel.url }]">
+            <article v-for="channel in pagedChannels" :key="channel.name + channel.url" :class="['channel-card', { 'is-active': currentChannel?.url === channel.url }]">
               <button type="button" class="channel-item" :aria-pressed="currentChannel?.url === channel.url" @click="selectChannel(channel)">
                 <span class="channel-art" :class="'art-' + channel.category">
                   <ChannelLogo :name="channel.name" />
@@ -116,6 +116,11 @@
             <button v-if="searchQuery" class="text-button" type="button" @click="clearSearch">清空搜索</button>
             <button v-else-if="!isCatalogView" class="text-button" type="button" @click="navigate('channels')">浏览频道</button>
           </div>
+          <div v-if="!listLoading && !listError && visibleChannels.length > PAGE_SIZE" class="catalog-pagination" aria-label="频道分页">
+            <button type="button" class="text-button" :disabled="page === 1" @click="changePage(-1)">上一页</button>
+            <span aria-live="polite">{{ page }} / {{ pageCount }} 页 · {{ visibleChannels.length }} 个</span>
+            <button type="button" class="text-button" :disabled="page === pageCount" @click="changePage(1)">下一页</button>
+          </div>
           <p v-if="storageWarning" class="storage-warning" role="status">设备存储不可用，收藏和历史仅在本次访问期间保留。</p>
         </section>
       </main>
@@ -124,7 +129,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import UiIcon from './components/UiIcon.vue'
 import { readLibrary, saveLibrary, toggleFavorite, addHistory, selectLibraryChannels } from './utils/library.js'
 import Player from './components/Player.vue'
@@ -167,7 +172,7 @@ const M3U_SOURCES = [
 const activeSourceLabel = ref('')
 const activeSourceUrl = ref('')
 
-const MAX_CHANNELS = 120
+const MAX_CHANNELS = 500
 
 async function loadPlaylist() {
   const errors = []
@@ -396,6 +401,17 @@ const visibleChannels = computed(() => {
   const matched = channels.value.filter(ch => matchesSearch(ch, searchQuery.value, displayName(ch.name)))
   return selectLibraryChannels(matched, activeView.value === 'favorites' ? favorites.value : history.value.map(row => row.id), channelId)
 })
+const PAGE_SIZE = 48
+const page = ref(1)
+const pageCount = computed(() => Math.max(1, Math.ceil(visibleChannels.value.length / PAGE_SIZE)))
+const pagedChannels = computed(() => visibleChannels.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+watch([searchQuery,activeCategory,activeView],()=>{page.value=1},{flush:'sync'})
+watch(pageCount,count=>{if(page.value>count)page.value=count},{flush:'sync'})
+async function changePage(delta){
+  page.value=Math.max(1,Math.min(pageCount.value,page.value+delta))
+  await nextTick()
+  scrollToSection(channelSection.value)
+}
 const emptyTitle = computed(() => searchQuery.value ? '未找到频道' : activeView.value === 'favorites' ? '收藏夹还是空的' : activeView.value === 'history' ? '暂无观看记录' : '暂无频道')
 const emptyDescription = computed(() => searchQuery.value ? '试试其他频道名称。' : activeView.value === 'favorites' ? '点击频道右上角的爱心，收藏喜欢的节目频道。' : activeView.value === 'history' ? '频道开始播放后，会自动出现在这里。' : '尝试切换分类或重新加载。')
 function historyLabel(channel) {
