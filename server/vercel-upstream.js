@@ -73,7 +73,9 @@ export async function openUpstream(value, origins, options, {resolver=lookup,req
       const location=response.headers.location
       response.destroy()
       if (!location || hop===4) throw new HttpError(502,'Invalid upstream redirect')
-      url=authorizeTarget(new URL(location,url).href,origins)
+      const next=parseTarget(new URL(location,url).href)
+      options.onRedirect?.(next.origin)
+      url=authorizeTarget(next.href,origins)
       continue
     }
     if (response.headers['content-encoding'] && response.headers['content-encoding']!=='identity') {

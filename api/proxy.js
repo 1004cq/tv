@@ -1,5 +1,7 @@
 import { pipeline } from 'node:stream/promises'
-import { HttpError, allowedOrigins, authorizeTarget, openUpstream, deadline, baseHeaders, send, checkMethod, fail, limitBytes, readBounded } from '../server/vercel-upstream.js'
+import { HttpError, authorizeTarget, openUpstream, deadline, baseHeaders, send, checkMethod, fail, limitBytes, readBounded } from '../server/vercel-upstream.js'
+
+import { getOriginPolicy } from '../server/origin-policy.js'
 
 const MAX_TEXT=1024*1024
 const MAX_SEGMENT=16*1024*1024
@@ -24,7 +26,7 @@ export function createProxy({open=openUpstream,env=process.env}={}) {
     try {
       const target=new URL(req.url || '', 'http://localhost').searchParams.get('url')
       if(!target)throw new HttpError(400,'Missing URL')
-      const origins=allowedOrigins(env.PROXY_ALLOWED_ORIGINS)
+      const {origins}=getOriginPolicy(env)
       if(!origins.size)throw new HttpError(503,'Proxy not configured')
       const range=req.headers.range
       if(range && (typeof range!=='string' || !/^bytes=(?:\d+-\d*|-\d+)$/.test(range)))throw new HttpError(400,'Invalid Range')

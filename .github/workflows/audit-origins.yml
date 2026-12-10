@@ -1,0 +1,52 @@
+name: Audit Stream Origins
+on:
+  pull_request:
+  workflow_run:
+    workflows: ['Generate Best M3U']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.js
+  audit:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROXY_ORIGIN_MODE: manifest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: origin-audit.json
+          key: origin-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: origin-audit-
+      - run: node scripts/audit-origins.js --probe --limit 20
+      - uses: actions/cache/save@v4
+        with:
+          path: origin-audit.json
+          key: origin-audit-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: origin-audit
+          path: origin-audit.json
+          retention-days: 7
