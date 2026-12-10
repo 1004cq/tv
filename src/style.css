@@ -36,7 +36,7 @@ h1,h2,p { margin: 0; }
   gap: 24px; max-width: 1600px; margin: 0 auto;
   padding: 16px max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
 }
-.player-section { grid-area: player; min-width: 0; align-self: start; background: var(--bg); }
+.player-section { grid-area: player; width: 100%; min-width: 0; align-self: start; background: var(--bg); }
 .player-shell { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #000; }
 .player-container { width: 100%; aspect-ratio: 16 / 9; position: relative; background: #000; }
 .player-container > .player-wrap { position: absolute; inset: 0; }
