@@ -1,5 +1,372 @@
 {
   "version": 1,
-  "approved": [],
-  "rejected": []
+  "approved": [
+    {
+      "origin": "http://107.150.52.50:82",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://107.150.60.122",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://110.72.84.47:808",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://110.72.84.64:808",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://120.198.95.220:9901",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://120.237.39.10:9901",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://173.208.190.226:88",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://192.151.150.154",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://198.204.240.250:82",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://200.59.191.177:8000",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://204.12.241.18:82",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://32.shqiptv.org",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://38.64.72.148",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://39.164.143.66:13994",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://47.97.252.137:81",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://61.221.215.25:8800",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://63.141.230.178",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://63.141.230.178:82",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://69.30.245.50",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://74.91.26.218:82",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://88.212.15.50",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://ali-m-l.cztv.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://ali-xwl.cztv.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://bizcommon.alicdn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://cdn8.live247stream.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://d2e1asnsl7br7b.cloudfront.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://espanol-liveali.cgtn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://hls-igi.cdnvideo.ru",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://l.cztvcloud.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://live-hls-web-aja.getaj.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://live.guberniatv.cdnvideo.ru",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://nmxlive.akamaized.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://sagrad.org:8181",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://tscstreaming-lh.akamaihd.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://vodcdn.video.taobao.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://0472.org",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://3f56f997.wurl.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://5929b138b139d.streamlock.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://5f1af61612fb5.streamlock.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://arabic-liveali.cgtn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://cdn.metvbox.stream",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://cloud.streamingconnect.tv",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://cloudfront44.lexanetwork.com:1344",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://dash2.antik.sk",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://english-livebkali.cgtn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://epg.pw",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://espanol-liveali.cgtn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://fastlive.cctvplus.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://francais-liveali.cgtn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://ipv4.pluto.tv",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://jmp2.uk",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://liveprodusphoenixeast.akamaized.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://lotus.stingray.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://ms7.mx-cd.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://newcntv.qcloudcdn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://piccpndali.v.myalicdn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://piccpndks.v.kcdnvip.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://russian-liveali.cgtn.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit suggested official distribution origin; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://srs.iyb983.cn",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://stream-us-east-1.getpublica.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://stream.ichibansys.com:3230",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://tscamd.akamaized.net",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://tv.cdn.xsg.ge",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://v2-cs9.metvbox.stream",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "https://v2.tustreaming.cl",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    }
+  ],
+  "rejected": [
+    {
+      "origin": "http://110.185.237.164:8888",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Excluded from approval batch: audit observed unavailable upstream on 2026-12-10; re-review required before allowing."
+    },
+    {
+      "origin": "http://121.199.48.54",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Excluded from approval batch: audit observed unavailable upstream on 2026-12-10; re-review required before allowing."
+    },
+    {
+      "origin": "http://204.12.221.218:8181",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Excluded from approval batch: audit observed unavailable upstream on 2026-12-10; re-review required before allowing."
+    },
+    {
+      "origin": "http://38.75.136.137:82",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Excluded from approval batch: audit observed unavailable upstream on 2026-12-10; re-review required before allowing."
+    },
+    {
+      "origin": "http://38.75.136.137:98",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Excluded from approval batch: audit observed unavailable upstream on 2026-12-10; re-review required before allowing."
+    },
+    {
+      "origin": "https://dce3793146fef017.mediapackage.us-west-2.amazonaws.com",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Excluded from approval batch: audit observed unavailable upstream on 2026-12-10; re-review required before allowing."
+    }
+  ]
 }
