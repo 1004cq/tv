@@ -1,84 +1,54 @@
 #EXTM3U
 #EXT-X-TV-CHANNELS: 196
 #EXTINF:-1 tvg-name="CCTV1" group-title="中国大陆 · 央视",CCTV1
-http://74.91.26.218:82/live/cctv12hd.m3u8
-#EXTBURL:http://38.75.136.137:82/live2/sxy.m3u8?id=cctv1&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv1hd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqca/cctv1hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV10" group-title="央视频道",CCTV10
-http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv10hd&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/snwshd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv10hd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqca/cctv10hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV11" group-title="央视频道",CCTV11
 http://38.75.136.137:98/gslb/dsdqca/cctv11hd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/ahwshd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/qhwshd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV12" group-title="央视频道",CCTV12
-http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv12hd&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv12hd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/xzwshd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqca/cctv12hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV13" group-title="央视频道",CCTV13
 http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv14hd&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:82/live2/sxy.m3u8?id=cctv13&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/hubwshd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV14" group-title="央视频道",CCTV14
-http://38.75.136.137:98/gslb/dsdqca/hunwshd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/chcdzdyhd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv14hd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqca/cctv14hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV15" group-title="央视频道",CCTV15
 http://38.75.136.137:98/gslb/dsdqca/cctv15hd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/jxwshd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/chcymdyhd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV16" group-title="央视频道",CCTV16
 http://38.75.136.137:98/gslb/dsdqca/cctv16hd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/chcjtyyhd.m3u8?auth=test20251009
-#EXTBURL:https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/709272.m3u8
 #EXTINF:-1 tvg-name="CCTV17" group-title="央视频道",CCTV17
-http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv17hd&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/fhzwhd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv17hd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqca/cctv17hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV2" group-title="中国大陆 · 央视",CCTV2
-http://38.75.136.137:98/gslb/dsdqca/gzwshd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv2hd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqca/cctv2hd.m3u8?auth=test20251009
 #EXTBURL:http://204.12.221.218:8181/3m1080p/cctv2.m3u8
 #EXTINF:-1 tvg-name="CCTV3" group-title="中国大陆 · 央视",CCTV3
 http://38.75.136.137:98/gslb/dsdqca/cctv3hd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/scwshd.m3u8?auth=test20251009
 #EXTBURL:http://74.91.26.218:82/live/cctv3hd.m3u8
 #EXTINF:-1 tvg-name="CCTV4" group-title="央视频道",CCTV4
-http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv4hd&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/hljwshd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv4hd.m3u8?auth=test20251009
+http://38.75.136.137:98/gslb/dsdqca/cctv4hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV4K" group-title="央视频道",CCTV4K
 http://192.151.150.154/live/cctv4k.m3u8
 #EXTBURL:http://107.150.60.122/live/cctv4k.m3u8
-#EXTBURL:https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708821.m3u8
 #EXTINF:-1 tvg-name="CCTV5" group-title="中国大陆 · 体育",CCTV5
-http://38.75.136.137:98/gslb/dsdqca/jlwshd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv5hd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqpub/cctv5p.m3u8?auth=testpub
+http://38.75.136.137:98/gslb/dsdqca/cctv5hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV5+" group-title="中国大陆 · 体育",CCTV5+
 http://192.151.150.154/live/cctv5p.m3u8
 #EXTBURL:http://74.91.26.218:82/live/cctv5p.m3u8
 #EXTBURL:http://38.75.136.137:98/gslb/dsdqbv/cctv5p.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV6" group-title="中国大陆 · 影视",CCTV6
 http://69.30.245.50/live/cctv6.m3u8
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/hinwshd.m3u8?auth=test20251009
 #EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv6hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV7" group-title="中国大陆 · 央视",CCTV7
-http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv7hd&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/sswshd.m3u8?auth=test20251009
-#EXTBURL:http://74.91.26.218:82/live/cctv7hd.m3u8
+http://74.91.26.218:82/live/cctv7hd.m3u8
 #EXTINF:-1 tvg-name="CCTV8" group-title="中国大陆 · 央视",CCTV8
 http://69.30.245.50/live/cctv8.m3u8
 #EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv8hd.m3u8?auth=test20251009
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/gxwshd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CCTV8K" group-title="央视频道",CCTV8K
 http://107.150.60.122/live/cctv8k.m3u8
 #EXTBURL:http://198.204.240.250:82/live/cctv8k.m3u8
 #EXTBURL:http://192.151.150.154/live/cctv8k.m3u8
 #EXTINF:-1 tvg-name="CCTV9" group-title="中国大陆 · 纪录",CCTV9
 http://192.151.150.154/live/cctv9hd.m3u8
-#EXTBURL:http://38.75.136.137:98/gslb/dsdqca/sxwshd.m3u8?auth=test20251009
 #EXTBURL:http://38.75.136.137:98/gslb/dsdqca/cctv9hd.m3u8?auth=test20251009
 #EXTINF:-1 tvg-name="CGTN" group-title="中国大陆 · 央视",CGTN
 https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8
