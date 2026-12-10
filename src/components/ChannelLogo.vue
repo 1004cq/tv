@@ -3,7 +3,7 @@
     <img
       v-if="src"
       :src="src"
-      :alt="name"
+      alt="" aria-hidden="true"
       loading="lazy"
       decoding="async"
       referrerpolicy="no-referrer"

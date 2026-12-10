@@ -12,13 +12,15 @@
     </header>
 
     <main class="main">
-      <section class="player-section" aria-label="直播播放器">
+      <section class="player-section" :class="{ 'is-unpinned': !pinPlayer }" aria-label="直播播放器">
         <div v-if="listLoading" class="status player-placeholder" role="status">
           <div class="status-spinner" aria-hidden="true"></div>
           <p>加载频道列表中…</p>
         </div>
         <div v-else-if="listError" class="status status-error player-placeholder" role="alert">
-          <strong>频道加载失败</strong><p>{{ listError }}</p>
+          <strong>频道加载失败</strong><p>暂时无法获取频道列表，请检查网络后重试。</p>
+          <button type="button" class="retry-list" @click="reloadPage">重新加载</button>
+          <details class="error-details"><summary>查看错误详情</summary><p>{{ listError }}</p></details>
         </div>
         <template v-else-if="currentChannel">
           <div class="player-shell">
@@ -27,6 +29,7 @@
                 :url="currentChannel.url"
                 :backups="currentChannel.backups || []"
                 :key="currentChannel.url"
+                @status-change="playerStatus = $event"
               />
             </div>
           </div>
@@ -36,7 +39,13 @@
               <span class="now-name">{{ displayName(currentChannel.name) }}</span>
               <span class="now-label">当前频道 · {{ categoryLabel(currentChannel.category) }}</span>
             </div>
-            <span class="live-badge"><span aria-hidden="true"></span>直播</span>
+            <div class="now-actions">
+              <span class="live-badge" :class="'state-' + playerStatus" role="status"><span aria-hidden="true"></span>{{ playerStatusLabel }}</span>
+              <button type="button" class="pin-button" :aria-pressed="pinPlayer" @click="pinPlayer = !pinPlayer" title="固定播放器，滚动频道时继续观看">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-4 1-3 5v3l-2 2-3-3-5 5 5-5-3-3 2-2h3l5-3z"/></svg>
+                <span>固定画面</span>
+              </button>
+            </div>
           </div>
         </template>
         <div v-else class="status player-placeholder">请选择频道</div>
@@ -50,15 +59,15 @@
           </div>
           <div class="search-box">
             <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-            <input v-model.trim="searchQuery" type="search" class="search-input"
+            <input ref="searchInput" v-model.trim="searchQuery" type="search" class="search-input"
               placeholder="搜索频道名称" enterkeyhint="search" autocomplete="off" aria-label="搜索频道" />
-            <button v-if="searchQuery" type="button" class="clear-search" aria-label="清空搜索" @click="searchQuery = ''">×</button>
+            <button v-if="searchQuery" type="button" class="clear-search" aria-label="清空搜索" @click="clearSearch">×</button>
           </div>
           <div class="category-tabs" role="group" aria-label="频道分类">
-            <button v-for="cat in categories" :key="cat.value" type="button"
+            <button v-for="cat in visibleCategories" :key="cat.value" type="button"
               class="category-tab" :class="{ active: activeCategory === cat.value }"
               :aria-pressed="activeCategory === cat.value" @click="activeCategory = cat.value">
-              {{ cat.label }}
+              {{ cat.label }} <span class="category-count">{{ categoryCounts[cat.value] || 0 }}</span>
             </button>
           </div>
         </div>
@@ -77,7 +86,7 @@
         </div>
         <div v-else class="empty-hint" role="status">
           <strong>未找到相关频道</strong><p>试试其他名称或切换分类。</p>
-          <button v-if="searchQuery" class="text-button" type="button" @click="searchQuery = ''">清空搜索</button>
+          <button v-if="searchQuery" class="text-button" type="button" @click="clearSearch">清空搜索</button>
         </div>
         <details v-if="activeSourceLabel" class="source-info">
           <summary>频道来源</summary>
@@ -254,11 +263,11 @@ function parseM3U(content) {
 }
 
 const filteredChannels = computed(() => {
-  const q = searchQuery.value.toLowerCase()
+  const q = searchQuery.value
   return channels.value.filter((ch) => {
     const matchCategory =
       activeCategory.value === 'all' || ch.category === activeCategory.value
-    const matchSearch = !q || ch.name.toLowerCase().includes(q)
+    const matchSearch = matchesSearch(ch, q, displayName(ch.name))
     return matchCategory && matchSearch
   })
 })
@@ -296,5 +305,46 @@ function categoryLabel(category) {
 const displayChannels = computed(() => [...filteredChannels.value].sort((a, b) =>
   channelCollator.compare(a.name, b.name)
 ))
+
+/* UI-only state. Never changes the selected stream or player lifecycle. */
+const pinPlayer = ref(true)
+const playerStatus = ref('loading')
+const searchInput = ref(null)
+const playerStatusLabel = computed(() => ({
+  loading: '连接中',
+  playing: '直播源就绪',
+  error: '播放异常'
+})[playerStatus.value] || '直播')
+
+function clearSearch() {
+  searchQuery.value = ''
+  searchInput.value?.focus()
+}
+
+function reloadPage() {
+  window.location.reload()
+}
+
+function normalizeSearch(value) {
+  return String(value || '').normalize('NFKC').toLowerCase().replace(/[\s_\-·•]+/g, '')
+}
+
+function matchesSearch(channel, query, shownName) {
+  const q = normalizeSearch(query)
+  return !q || [channel.name, shownName, channel.group].some(value => normalizeSearch(value).includes(q))
+}
+
+const categoryCounts = computed(() => {
+  const counts = { all: channels.value.length, cctv: 0, satellite: 0, local: 0, other: 0 }
+  for (const channel of channels.value) {
+    if (['cctv', 'satellite', 'local', 'other'].includes(channel.category)) counts[channel.category]++
+  }
+  return counts
+})
+
+const visibleCategories = computed(() => categoryCounts.value.other
+  ? [...categories, { label: '其他', value: 'other' }]
+  : categories
+)
 
 </script>
