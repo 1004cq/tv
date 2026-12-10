@@ -3,7 +3,7 @@
     <img
       v-if="src"
       :src="src"
-      :alt="name"
+      alt="" aria-hidden="true"
       loading="lazy"
       decoding="async"
       referrerpolicy="no-referrer"
@@ -35,9 +35,10 @@ const src = computed(() => {
 
 const fallbackText = computed(() => {
   const n = (props.name || '?').trim()
-  const m = n.match(/CCTV[-\s]?(\d+)/i)
-  if (m) return m[1]
-  return n.slice(0, 1) || '?'
+  const m = n.match(/^CCTV[-\s]?(\d+(?:K|\+)?)/i)
+  if (m) return 'C' + m[1].toUpperCase()
+  if (/^CGTN/i.test(n)) return 'CGTN'
+  return Array.from(n.replace(/频道|电视台|卫视/g, '') || n).slice(0, 2).join('') || '?'
 })
 
 function onError() {
@@ -57,36 +58,8 @@ watch(
 </script>
 
 <style scoped>
-.channel-logo {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: #222;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.channel-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  background: #111;
-  padding: 1px;
-}
-
-.channel-logo.placeholder {
-  background: #2a2a2a;
-}
-
-.logo-fallback {
-  font-size: 11px;
-  font-weight: 700;
-  color: #888;
-  line-height: 1;
-  user-select: none;
-}
+.channel-logo { flex-shrink: 0; width: 38px; height: 38px; border-radius: 9px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; background: #f4f4f5; }
+.channel-logo img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 3px; }
+.channel-logo.placeholder { background: #252831; }
+.logo-fallback { font-size: 11px; font-weight: 700; color: #cbd5e1; line-height: 1; user-select: none; white-space: nowrap; }
 </style>
