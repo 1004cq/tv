@@ -4,6 +4,33 @@ import { isPublicIp, parseTarget, openUpstream, readBounded } from './vercel-ups
 
 const digest = value => createHash('sha256').update(value).digest('hex')
 const MAX_TEXT = 1024 * 1024
+// Round-robin across origins instead of exhausting the first provider.
+// Within each origin rotate through distinct URLs using a stable daily offset.
+export function chooseProbeSources(sources, policy, limit, rotation = 0, selectedOrigins = []) {
+  const groups = new Map(), selected = new Set(selectedOrigins)
+  for (const source of sources) {
+    if (!policy.origins.has(source.origin) || (selected.size && !selected.has(source.origin))) continue
+    if (!groups.has(source.origin)) groups.set(source.origin, [])
+    groups.get(source.origin).push(source)
+  }
+  const keys = [...groups.keys()].sort()
+  if (!keys.length) return []
+  const offset = Math.max(0,Math.floor(rotation)) % keys.length
+  const ordered = [...keys.slice(offset),...keys.slice(0,offset)]
+  const result = []
+  for (let round=0; result.length<limit; round++) {
+    let found=false
+    for (const key of ordered) {
+      const group=groups.get(key)
+      if (round>=group.length) continue
+      result.push(group[(round+Math.max(0,Math.floor(rotation)))%group.length])
+      found=true
+      if (result.length>=limit) break
+    }
+    if (!found) break
+  }
+  return result
+}
 export function extractSources(text) {
   const result = new Map()
   let inChannel = false
@@ -52,31 +79,36 @@ export function inspectManifest(body, base) {
 // All outbound requests use the production DNS-pinned transport and the same approved origins.
 // Discover unknown targets without connecting to them. Never persist URLs, signatures or keys.
 export async function inspectSource(source, policy, {open = openUpstream, timeout = 25000, maxPlaylists = 8, maxDepth = 3} = {}) {
-  const seen = new Set(), discovered = new Set([source.origin]), missing = new Set()
+  const seen = new Set(), discovered = new Set([source.origin]), missing = new Set(), dependencies = new Map()
   const signal = AbortSignal.timeout(timeout)
-  let vod = false, media = 0, sampled = 0, limited = false, failure = null
-  function record(origin) { discovered.add(origin); if (!policy.origins.has(origin)) missing.add(origin) }
+  let vod = false, media = 0, sampled = 0, limited = false, failure = null, upstreamStatus = null, diagnostic = null
+  function record(origin, kind='playlist') {
+    discovered.add(origin)
+    if (!dependencies.has(origin)) dependencies.set(origin,new Set())
+    dependencies.get(origin).add(kind)
+    if (!policy.origins.has(origin)) missing.add(origin)
+  }
   async function visit(url, depth) {
     const u = parseTarget(url); record(u.origin)
     if (!policy.origins.has(u.origin) || seen.has(u.href)) return
     if (depth > maxDepth || seen.size >= maxPlaylists) { limited = true; return }
     seen.add(u.href)
-    const {response, url: final} = await open(u.href, policy.origins, {method:'GET', signal, onRedirect:record})
+    const {response, url: final} = await open(u.href, policy.origins, {method:'GET', signal, onRedirect:origin=>record(origin,'redirect')})
     record(final.origin)
-    if (response.statusCode !== 200) { const status=response.statusCode; response.destroy(); throw new Error(status >= 500 ? 'upstream-transient' : 'upstream-status') }
+    if (response.statusCode !== 200) { const status=response.statusCode; upstreamStatus=status; response.destroy(); throw new Error(status >= 500 ? 'upstream-transient' : 'upstream-status') }
     const manifest = inspectManifest(await readBounded(response,MAX_TEXT),final)
     vod ||= manifest.vod
-    for (const link of manifest.links) record(parseTarget(link.url).origin)
+    for (const link of manifest.links) record(parseTarget(link.url).origin,link.kind)
     if (!manifest.master) {
       const segment = manifest.links.find(x=>x.kind==='segment')
       if (!segment) { limited = true } else {
         media++
         if (policy.origins.has(parseTarget(segment.url).origin)) {
-          const {response: sample, url: end} = await open(segment.url,policy.origins,{method:'GET',range:'bytes=0-1023',signal,onRedirect:record})
+          const {response: sample, url: end} = await open(segment.url,policy.origins,{method:'GET',range:'bytes=0-1023',signal,onRedirect:origin=>record(origin,'redirect')})
           record(end.origin)
           const status=sample.statusCode
           const type=String(sample.headers['content-type']||'')
-          if (![200,206].includes(status) || /text\/|json|html|mpegurl/i.test(type)) { sample.destroy(); throw new Error(status >= 500 ? 'upstream-transient' : 'segment-status') }
+          if (![200,206].includes(status) || /text\/|json|html|mpegurl/i.test(type)) { upstreamStatus=status; sample.destroy(); throw new Error(status >= 500 ? 'upstream-transient' : 'segment-status') }
           // Read one bounded sample, then close; no media is written to disk.
           try { for await (const chunk of sample) { if (chunk.length) { sampled++; break } } } finally { sample.destroy() }
         }
@@ -85,10 +117,10 @@ export async function inspectSource(source, policy, {open = openUpstream, timeou
     for (const link of manifest.links.filter(x=>x.kind==='playlist')) await visit(link.url,depth+1)
   }
   if (policy.origins.has(source.origin)) {
-    try { await visit(source.url,0) } catch (e) { failure = signal.aborted ? 'timeout' : ['invalid-manifest','upstream-status','segment-status','upstream-transient'].includes(e.message) ? e.message : 'upstream-error' }
+    try { await visit(source.url,0) } catch (e) { diagnostic=e.diagnostic?.code || null; failure = signal.aborted ? 'timeout' : ['invalid-manifest','upstream-status','segment-status','upstream-transient'].includes(e.message) ? e.message : 'upstream-error' }
   } else record(source.origin)
   const status = missing.size ? 'pending' : vod ? 'vod' : failure ? 'unhealthy' : limited || !media || sampled !== media ? 'incomplete' : 'sampled'
-  return {id:source.id, origin:source.origin, status, origins:[...discovered].sort(), missing:[...missing].sort(), checkedAt:new Date().toISOString(), sampled, ...(failure?{failure}:{})}
+  return {id:source.id, origin:source.origin, status, origins:[...discovered].sort(), missing:[...missing].sort(), checkedAt:new Date().toISOString(), sampled, dependencies:[...dependencies].map(([origin,kinds])=>({origin,kinds:[...kinds].sort()})).sort((a,b)=>a.origin.localeCompare(b.origin)), ...(failure?{failure}:{}), ...(upstreamStatus?{upstreamStatus}:{}), ...(diagnostic?{diagnostic}:{})}
 }
 // Previous health is advisory only. Reuse solely for an identical URL and policy, for <=24h,
 // when the current check has a transient upstream error; never override a denial or VOD.

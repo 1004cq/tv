@@ -18,6 +18,7 @@
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import Hls from 'hls.js'
 import { toProxyUrl } from '../utils/streamProxy.js'
+import { streamHttpFailure, shouldSkipRetry } from '../utils/streamErrors.js'
 
 const props = defineProps({
   url: {
@@ -39,6 +40,8 @@ const errorMessage = ref('播放失败，请稍后重试')
 let hls = null
 let urlIndex = 0
 let networkRetries = 0
+let mediaRetries = 0
+let nativeCleanup = null
 
 function allUrls() {
   const list = [props.url, ...(props.backups || [])].filter(Boolean)
@@ -52,6 +55,8 @@ function setStatus(next, message = '') {
 }
 
 function destroyPlayer() {
+  nativeCleanup?.()
+  nativeCleanup = null
   if (hls) {
     hls.destroy()
     hls = null
@@ -81,6 +86,7 @@ function initPlayer() {
   const rawUrl = urls[urlIndex]
   if (!video || !rawUrl) return
 
+  mediaRetries = 0
   const playUrl = toProxyUrl(rawUrl)
   setStatus('loading')
 
@@ -104,6 +110,14 @@ function initPlayer() {
       if (!data.fatal) return
 
       if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+        const response = data.networkDetails
+        let code = ''
+        try { code = response?.getResponseHeader?.('X-CQ-Error-Code') || response?.headers?.get?.('X-CQ-Error-Code') || '' } catch {}
+        const httpStatus = Number(data.response?.code || response?.status || 0)
+        if (shouldSkipRetry(code,httpStatus)) {
+          tryNextSource(streamHttpFailure(code,httpStatus))
+          return
+        }
         if (networkRetries < 2) {
           networkRetries += 1
           hls.startLoad()
@@ -114,6 +128,8 @@ function initPlayer() {
       }
 
       if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
+        if (mediaRetries >= 2) { tryNextSource('媒体错误，无法播放该频道'); return }
+        mediaRetries += 1
         try {
           hls.recoverMediaError()
         } catch {
@@ -126,15 +142,18 @@ function initPlayer() {
     })
   } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
     const onError = () => {
-      video.removeEventListener('error', onError)
-      video.removeEventListener('loadedmetadata', onLoaded)
+      nativeCleanup?.()
       tryNextSource('播放失败，请稍后重试')
     }
     const onLoaded = () => {
-      video.removeEventListener('error', onError)
-      video.removeEventListener('loadedmetadata', onLoaded)
+      nativeCleanup?.()
       setStatus('playing')
       video.play().catch(() => {})
+    }
+    nativeCleanup = () => {
+      video.removeEventListener('error', onError)
+      video.removeEventListener('loadedmetadata', onLoaded)
+      nativeCleanup = null
     }
     video.addEventListener('error', onError)
     video.addEventListener('loadedmetadata', onLoaded)

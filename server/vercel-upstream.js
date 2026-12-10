@@ -5,7 +5,7 @@ import https from 'node:https'
 import { Transform } from 'node:stream'
 
 export class HttpError extends Error {
-  constructor(status, message) { super(message); this.status = status }
+  constructor(status, message, diagnostic = null) { super(message); this.status = status; this.diagnostic = diagnostic }
 }
 const blocked = new BlockList()
 for (const [ip, bits] of [['0.0.0.0',8],['10.0.0.0',8],['100.64.0.0',10],['127.0.0.0',8],['169.254.0.0',16],['172.16.0.0',12],['192.0.0.0',24],['192.0.2.0',24],['192.88.99.0',24],['192.168.0.0',16],['198.18.0.0',15],['198.51.100.0',24],['203.0.113.0',24],['224.0.0.0',4],['240.0.0.0',4]]) blocked.addSubnet(ip, bits, 'ipv4')
@@ -32,9 +32,9 @@ export function allowedOrigins(raw = '') {
   }
   return origins
 }
-export function authorizeTarget(value, origins) {
+export function authorizeTarget(value, origins, stage = 'initial') {
   const u = parseTarget(value)
-  if (!origins.has(u.origin)) throw new HttpError(403,'Upstream origin not allowed')
+  if (!origins.has(u.origin)) throw new HttpError(403,'Upstream origin not allowed',{code:stage==='redirect'?'redirect-origin-denied':stage==='manifest'?'manifest-origin-denied':'initial-origin-denied',stage,origin:u.origin})
   return u
 }
 export async function resolvePublic(host, resolver = lookup) {
@@ -66,7 +66,12 @@ function requestPinned(url, address, {method, range, signal, accept}) {
 export async function openUpstream(value, origins, options, {resolver=lookup,request=requestPinned}={}) {
   let url=authorizeTarget(value,origins)
   for (let hop=0;hop<=4;hop++) {
-    const address=await abortable(resolvePublic(url.hostname,resolver),options.signal)
+    let address
+    try { address=await abortable(resolvePublic(url.hostname,resolver),options.signal) }
+    catch (error) {
+      if (error instanceof HttpError && error.status===403) throw new HttpError(403,'Non-public upstream address',{code:'dns-address-denied',stage:hop?'redirect':'initial',origin:url.origin})
+      throw error
+    }
     options.signal.throwIfAborted()
     const response=await request(url,address,options)
     if ([301,302,303,307,308].includes(response.statusCode)) {
@@ -75,7 +80,7 @@ export async function openUpstream(value, origins, options, {resolver=lookup,req
       if (!location || hop===4) throw new HttpError(502,'Invalid upstream redirect')
       const next=parseTarget(new URL(location,url).href)
       options.onRedirect?.(next.origin)
-      url=authorizeTarget(next.href,origins)
+      url=authorizeTarget(next.href,origins,'redirect')
       continue
     }
     if (response.headers['content-encoding'] && response.headers['content-encoding']!=='identity') {

@@ -47,7 +47,7 @@
                   :url="currentChannel.url"
                   :backups="currentChannel.backups || []"
                   :key="currentChannel.url"
-                  @status-change="playerStatus = $event"
+                  @status-change="onPlayerStatus"
                 />
               </div>
             </div>
@@ -104,7 +104,7 @@
                 </span>
                 <span class="channel-copy">
                   <span class="channel-name" :title="displayName(channel.name)">{{ displayName(channel.name) }}</span>
-                  <span class="channel-subtitle">{{ activeView === 'history' ? historyLabel(channel) : currentChannel?.url === channel.url ? '当前频道' : categoryLabel(channel.category) }}</span>
+                  <span class="channel-subtitle">{{ activeView === 'history' ? historyLabel(channel) : failedChannels.has(channelId(channel)) ? '本次播放失败' : currentChannel?.url === channel.url ? '当前频道' : categoryLabel(channel.category) }}</span>
                 </span>
               </button>
               <button type="button" :class="['card-save', { 'is-saved': isFavorite(channel) }]" :aria-label="(isFavorite(channel) ? '取消收藏 ' : '收藏 ') + displayName(channel.name)" :aria-pressed="isFavorite(channel)" @click="toggleSaved(channel)"><UiIcon name="heart" /></button>
@@ -337,6 +337,11 @@ const displayChannels = computed(() => [...filteredChannels.value].sort((a, b) =
 /* UI-only state. Never changes the selected stream or player lifecycle. */
 const pinPlayer = ref(false)
 const playerStatus = ref('loading')
+const failedChannels = ref(new Set())
+function onPlayerStatus(status) {
+  playerStatus.value = status
+  if (status === 'error' && currentChannel.value) failedChannels.value.add(channelId(currentChannel.value))
+}
 const searchInput = ref(null)
 const playerStatusLabel = computed(() => ({
   loading: '连接中',
@@ -416,6 +421,7 @@ function recordPlayback(event) {
   const channel = currentChannel.value
   if (!channel || event.target?.tagName !== 'VIDEO' || event.currentTarget?.dataset.channelId !== channelId(channel)) return
   const id = channelId(channel)
+  failedChannels.value.delete(id)
   if (lastRecordedId === id) return
   lastRecordedId = id
   history.value = addHistory(history.value, id)
