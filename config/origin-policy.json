@@ -52,6 +52,16 @@
       "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
     },
     {
+      "origin": "http://204.12.224.154:88",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Observed redirect from http://69.30.245.50 in PR #6 Vercel preview runtime logs; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://204.12.234.154:88",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Observed redirect from http://107.150.60.122 in PR #6 Vercel preview runtime logs; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
       "origin": "http://204.12.241.18:82",
       "reviewedBy": "project operator confirmation, 2026-12-10",
       "reason": "Historical HLS dependency; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
@@ -92,9 +102,19 @@
       "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
     },
     {
+      "origin": "http://63.141.250.98:82",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Observed redirect from http://63.141.230.178:82 in PR #6 Vercel preview runtime logs; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
       "origin": "http://69.30.245.50",
       "reviewedBy": "project operator confirmation, 2026-12-10",
       "reason": "Audit candidate requiring review; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
+    },
+    {
+      "origin": "http://74.91.26.218:81",
+      "reviewedBy": "project operator confirmation, 2026-12-10",
+      "reason": "Observed redirect from http://74.91.26.218:82 in PR #6 Vercel preview runtime logs; explicitly approved by project operator on 2026-12-10. No independent rights or current availability verification."
     },
     {
       "origin": "http://74.91.26.218:82",
