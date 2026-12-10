@@ -77,7 +77,7 @@ export function inspectManifest(body, base) {
 }
 // All outbound requests use the production DNS-pinned transport and the same approved origins.
 // Discover unknown targets without connecting to them. Never persist URLs, signatures or keys.
-export async function inspectSource(source, policy, {open = openUpstream, timeout = 25000, maxPlaylists = 8, maxDepth = 3} = {}) {
+export async function inspectSource(source, policy, {open = openUpstream, timeout = 25000, maxPlaylists = 8, maxDepth = 3, validatePlaylist = () => {}} = {}) {
   const seen = new Set(), discovered = new Set([source.origin]), missing = new Set(), dependencies = new Map()
   const signal = AbortSignal.timeout(timeout)
   let vod = false, media = 0, sampled = 0, limited = false, failure = null, upstreamStatus = null, diagnostic = null
@@ -95,6 +95,7 @@ export async function inspectSource(source, policy, {open = openUpstream, timeou
     const {response, url: final} = await open(u.href, policy.origins, {method:'GET', signal, onRedirect:origin=>record(origin,'redirect')})
     record(final.origin)
     if (response.statusCode !== 200) { const status=response.statusCode; upstreamStatus=status; response.destroy(); throw new Error(status >= 500 ? 'upstream-transient' : 'upstream-status') }
+    try { validatePlaylist(final) } catch (e) { response.destroy(); throw e }
     const manifest = inspectManifest(await readBounded(response,MAX_TEXT),final)
     vod ||= manifest.vod
     for (const link of manifest.links) record(parseTarget(link.url).origin,link.kind)
@@ -116,7 +117,7 @@ export async function inspectSource(source, policy, {open = openUpstream, timeou
     for (const link of manifest.links.filter(x=>x.kind==='playlist')) await visit(link.url,depth+1)
   }
   if (policy.origins.has(source.origin)) {
-    try { await visit(source.url,0) } catch (e) { diagnostic=e.diagnostic?.code || null; failure = signal.aborted ? 'timeout' : ['invalid-manifest','upstream-status','segment-status','upstream-transient'].includes(e.message) ? e.message : 'upstream-error' }
+    try { await visit(source.url,0) } catch (e) { diagnostic=e.diagnostic?.code || null; failure = signal.aborted ? 'timeout' : ['invalid-manifest','identity-mismatch','upstream-status','segment-status','upstream-transient'].includes(e.message) ? e.message : 'upstream-error' }
   } else record(source.origin)
   const status = missing.size ? 'pending' : vod ? 'vod' : failure ? 'unhealthy' : limited || !media || sampled !== media ? 'incomplete' : 'sampled'
   return {id:source.id, origin:source.origin, status, origins:[...discovered].sort(), missing:[...missing].sort(), checkedAt:new Date().toISOString(), sampled, dependencies:[...dependencies].map(([origin,kinds])=>({origin,kinds:[...kinds].sort()})).sort((a,b)=>a.origin.localeCompare(b.origin)), ...(failure?{failure}:{}), ...(upstreamStatus?{upstreamStatus}:{}), ...(diagnostic?{diagnostic}:{})}

@@ -1,7 +1,7 @@
 // Conservative identity check for CCTV numeric channels. A matching path is
 // metadata evidence only, not a guarantee of the actual video or authorization.
 export function cctvIdentity(name) {
-  const value=String(name||'').trim().normalize('NFKC').toLowerCase()
+  const value=String(name||'').trim().normalize('NFKC').toLowerCase().replace(/^(?:中央电视台|央视|中央)(?=[\s_-]*\d)/,'cctv')
   if (/^cctv[\s_-]*[48]k(?:$|[\s（(])/.test(value)) return value.match(/[48]k/)[0]
   const match=value.match(/^cctv[\s_-]*0*(1[0-7]|[1-9])(?:(\+|plus|p)(?=$|[\s_-]|hd|fhd|uhd|sd|\.|4k))?(?=$|[\s_-]|hd|fhd|uhd|sd|4k|[^\x00-\x7f])/)
   return match?String(Number(match[1]))+(match[2]?'+':''):null
