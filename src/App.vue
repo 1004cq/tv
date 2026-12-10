@@ -1,104 +1,132 @@
 <template>
   <div class="app">
+    <a class="skip-link" href="#channel-heading">跳转到频道</a>
     <header class="header">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M9 10l6 2.5L9 15z"/></svg>
-        </span>
-        <h1>CQ TV</h1>
-        <span class="brand-caption">电视直播</span>
+      <div class="header-inner">
+        <button class="brand" type="button" aria-label="CQ TV，返回观看" @click="navigate('watch')">
+          <span class="brand-mark"><UiIcon name="tv" /></span>
+          <span class="brand-name">TV<span>.</span></span>
+          <span class="brand-caption">CQ TV</span>
+        </button>
+        <div class="header-actions">
+          <span class="catalog-count" v-if="channels.length"><span class="catalog-dot"></span>{{ channels.length }} 个频道</span>
+          <button class="icon-button header-search" type="button" aria-label="搜索频道" @click="openSearch"><UiIcon name="search" /></button>
+        </div>
       </div>
-      <span class="header-meta" v-if="channels.length">{{ channels.length }} 个频道</span>
     </header>
 
-    <main class="main">
-      <section class="player-section" :class="{ 'is-unpinned': !pinPlayer }" aria-label="直播播放器">
-        <div v-if="listLoading" class="status player-placeholder" role="status">
-          <div class="status-spinner" aria-hidden="true"></div>
-          <p>加载频道列表中…</p>
-        </div>
-        <div v-else-if="listError" class="status status-error player-placeholder" role="alert">
-          <strong>频道加载失败</strong><p>暂时无法获取频道列表，请检查网络后重试。</p>
-          <button type="button" class="retry-list" @click="reloadPage">重新加载</button>
-          <details class="error-details"><summary>查看错误详情</summary><p>{{ listError }}</p></details>
-        </div>
-        <template v-else-if="currentChannel">
-          <div class="player-shell">
-            <div class="player-container">
-              <Player
-                :url="currentChannel.url"
-                :backups="currentChannel.backups || []"
-                :key="currentChannel.url"
-                @status-change="playerStatus = $event"
-              />
-            </div>
+    <div class="workspace">
+      <nav class="navigation" aria-label="主导航">
+        <span class="nav-caption">观看空间</span>
+        <button v-for="item in navItems" :key="item.id" type="button"
+          :class="['nav-item', { 'is-current': activeView === item.id }]"
+          :aria-current="activeView === item.id ? 'page' : undefined"
+          @click="navigate(item.id)">
+          <UiIcon :name="item.icon" /><span>{{ item.label }}</span>
+          <span v-if="item.id === 'favorites' && favorites.length" class="nav-count">{{ favorites.length }}</span>
+        </button>
+        <div class="nav-footer"><span class="mini-mark">TV.</span><span>在任何屏幕上观看</span></div>
+      </nav>
+
+      <main class="main">
+        <section ref="playerSection" class="player-section" :class="{ 'is-pinned': pinPlayer }" aria-label="直播播放器">
+          <div class="section-kicker"><span class="eyebrow"><span class="tiny-dot"></span> WATCH NOW</span><span>电视直播</span></div>
+          <div v-if="listLoading" class="player-shell player-placeholder" role="status">
+            <div class="loading-mark"><UiIcon name="tv" /></div>
+            <div class="status-spinner" aria-hidden="true"></div><p>正在获取频道</p>
           </div>
-          <div class="now-playing">
-            <ChannelLogo :name="currentChannel.name" class="now-logo" />
-            <div class="now-text">
-              <span class="now-name">{{ displayName(currentChannel.name) }}</span>
-              <span class="now-label">当前频道 · {{ categoryLabel(currentChannel.category) }}</span>
+          <div v-else-if="listError" class="player-shell player-placeholder error-state" role="alert">
+            <UiIcon name="alert" /><strong>暂时无法加载频道</strong><p>检查网络连接，或稍后重试。</p>
+            <button type="button" class="primary-button" @click="reloadPage">重新加载</button>
+            <details class="error-details"><summary>错误详情</summary><p>{{ listError }}</p></details>
+          </div>
+          <template v-else-if="currentChannel">
+            <div class="player-shell">
+              <div class="player-container" :data-channel-id="channelId(currentChannel)" @playing.capture="recordPlayback">
+                <Player
+                  :url="currentChannel.url"
+                  :backups="currentChannel.backups || []"
+                  :key="currentChannel.url"
+                  @status-change="playerStatus = $event"
+                />
+              </div>
             </div>
-            <div class="now-actions">
-              <span class="live-badge" :class="'state-' + playerStatus" role="status"><span aria-hidden="true"></span>{{ playerStatusLabel }}</span>
-              <button type="button" class="pin-button" :aria-pressed="pinPlayer" @click="pinPlayer = !pinPlayer" title="固定播放器，滚动频道时继续观看">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-4 1-3 5v3l-2 2-3-3-5 5 5-5-3-3 2-2h3l5-3z"/></svg>
-                <span>固定画面</span>
+            <div class="now-playing">
+              <div class="now-identity">
+                <ChannelLogo :name="currentChannel.name" class="now-logo" />
+                <div class="now-text">
+                  <div class="now-label">{{ categoryLabel(currentChannel.category) }} · 当前频道</div>
+                  <h1 class="now-name">{{ displayName(currentChannel.name) }}</h1>
+                  <span class="live-badge" :class="'state-' + playerStatus" role="status"><span></span>{{ playerStatusLabel }}</span>
+                </div>
+              </div>
+              <div class="now-actions">
+                <button class="icon-button favorite-current" type="button" :class="{ 'is-saved': isFavorite(currentChannel) }" :aria-pressed="isFavorite(currentChannel)" :aria-label="isFavorite(currentChannel) ? '取消收藏当前频道' : '收藏当前频道'" @click="toggleSaved(currentChannel)">
+                  <UiIcon name="heart" />
+                </button>
+                <button class="icon-button pin-button" type="button" :aria-pressed="pinPlayer" :aria-label="pinPlayer ? '取消固定播放器' : '固定播放器'" @click="pinPlayer = !pinPlayer"><UiIcon name="pin" /></button>
+              </div>
+            </div>
+          </template>
+          <div v-else class="player-shell player-placeholder"><UiIcon name="tv" /><p>选择一个频道开始观看</p></div>
+          <div v-if="playerStatus === 'error' && !listError && currentChannel" class="player-note" role="note"><UiIcon name="info" /><span>直播源暂不可用。可尝试其他频道，或稍后重试。</span></div>
+          <details v-if="activeSourceLabel" class="source-info"><summary>频道来源与连接信息</summary><p :title="activeSourceUrl">{{ activeSourceLabel }} · {{ channels.length }} 个频道</p></details>
+        </section>
+
+        <section ref="channelSection" class="channel-section" aria-labelledby="channel-heading">
+          <div class="channel-toolbar">
+            <div class="section-heading">
+              <div><span class="eyebrow">{{ viewMeta.eyebrow }}</span><h2 id="channel-heading" tabindex="-1">{{ viewMeta.title }}</h2></div>
+              <span v-if="!listLoading && !listError" class="section-count">{{ visibleChannels.length }} 个</span>
+            </div>
+            <div class="search-box">
+              <UiIcon name="search" />
+              <input ref="searchInput" v-model.trim="searchQuery" type="search" class="search-input" placeholder="搜索频道" enterkeyhint="search" autocomplete="off" aria-label="搜索当前频道列表" />
+              <button v-if="searchQuery" type="button" class="clear-search" aria-label="清空搜索" @click="clearSearch"><UiIcon name="x" /></button>
+            </div>
+            <div v-if="isCatalogView" class="category-tabs" role="group" aria-label="频道分类">
+              <button v-for="cat in visibleCategories" :key="cat.value" type="button" class="category-tab" :class="{ active: activeCategory === cat.value }" :aria-pressed="activeCategory === cat.value" @click="activeCategory = cat.value">{{ cat.label }}</button>
+            </div>
+            <div v-else class="library-info"><span>{{ activeView === 'favorites' ? '仅保存在当前设备' : '仅记录实际开始播放的频道' }}</span><button v-if="activeView === 'history' && history.length" class="text-button" type="button" @click="confirmClearHistory = !confirmClearHistory">{{ confirmClearHistory ? '取消' : '清空历史' }}</button></div>
+            <div v-if="activeView === 'history' && confirmClearHistory" class="confirm-row"><span>清除本机全部观看历史？</span><button type="button" class="text-button" @click="clearHistory">确认清除</button></div>
+          </div>
+
+          <div v-if="listLoading" class="channel-list" aria-label="频道加载中" aria-busy="true">
+            <div v-for="i in 9" :key="i" class="skeleton-card" aria-hidden="true"><div></div><span></span></div>
+          </div>
+          <div v-else-if="listError" class="empty-hint"><UiIcon name="alert" /><strong>频道列表暂不可用</strong><button class="text-button" type="button" @click="reloadPage">重新加载</button></div>
+          <div v-else-if="visibleChannels.length" class="channel-list">
+            <article v-for="channel in visibleChannels" :key="channel.name + channel.url" :class="['channel-card', { 'is-active': currentChannel?.url === channel.url }]">
+              <button type="button" class="channel-item" :aria-pressed="currentChannel?.url === channel.url" @click="selectChannel(channel)">
+                <span class="channel-art" :class="'art-' + channel.category">
+                  <ChannelLogo :name="channel.name" />
+                  <span v-if="currentChannel?.url === channel.url" class="selected-indicator" aria-hidden="true"><i></i><i></i><i></i></span>
+                </span>
+                <span class="channel-copy">
+                  <span class="channel-name" :title="displayName(channel.name)">{{ displayName(channel.name) }}</span>
+                  <span class="channel-subtitle">{{ activeView === 'history' ? historyLabel(channel) : currentChannel?.url === channel.url ? '当前频道' : categoryLabel(channel.category) }}</span>
+                </span>
               </button>
-            </div>
+              <button type="button" :class="['card-save', { 'is-saved': isFavorite(channel) }]" :aria-label="(isFavorite(channel) ? '取消收藏 ' : '收藏 ') + displayName(channel.name)" :aria-pressed="isFavorite(channel)" @click="toggleSaved(channel)"><UiIcon name="heart" /></button>
+            </article>
           </div>
-        </template>
-        <div v-else class="status player-placeholder">请选择频道</div>
-      </section>
-
-      <section v-if="!listLoading && !listError" class="channel-section" aria-labelledby="channel-heading">
-        <div class="channel-toolbar">
-          <div class="section-heading">
-            <h2 id="channel-heading">电视频道</h2>
-            <span>{{ displayChannels.length }} 个</span>
+          <div v-else class="empty-hint" role="status">
+            <UiIcon :name="searchQuery ? 'search' : activeView === 'favorites' ? 'heart' : activeView === 'history' ? 'history' : 'grid'" />
+            <strong>{{ emptyTitle }}</strong><p>{{ emptyDescription }}</p>
+            <button v-if="searchQuery" class="text-button" type="button" @click="clearSearch">清空搜索</button>
+            <button v-else-if="!isCatalogView" class="text-button" type="button" @click="navigate('channels')">浏览频道</button>
           </div>
-          <div class="search-box">
-            <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-            <input ref="searchInput" v-model.trim="searchQuery" type="search" class="search-input"
-              placeholder="搜索频道名称" enterkeyhint="search" autocomplete="off" aria-label="搜索频道" />
-            <button v-if="searchQuery" type="button" class="clear-search" aria-label="清空搜索" @click="clearSearch">×</button>
-          </div>
-          <div class="category-tabs" role="group" aria-label="频道分类">
-            <button v-for="cat in visibleCategories" :key="cat.value" type="button"
-              class="category-tab" :class="{ active: activeCategory === cat.value }"
-              :aria-pressed="activeCategory === cat.value" @click="activeCategory = cat.value">
-              {{ cat.label }} <span class="category-count">{{ categoryCounts[cat.value] || 0 }}</span>
-            </button>
-          </div>
-        </div>
-
-        <div v-if="displayChannels.length" class="channel-list">
-          <button v-for="channel in displayChannels" :key="channel.name + channel.url" type="button"
-            class="channel-item" :class="{ active: currentChannel?.url === channel.url }"
-            :aria-pressed="currentChannel?.url === channel.url" @click="playChannel(channel)">
-            <ChannelLogo :name="channel.name" />
-            <span class="channel-copy">
-              <span class="channel-name">{{ displayName(channel.name) }}</span>
-              <span class="channel-subtitle">{{ currentChannel?.url === channel.url ? '当前频道' : categoryLabel(channel.category) }}</span>
-            </span>
-            <svg v-if="currentChannel?.url === channel.url" class="selected-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8v4m4-8v12m4-10v8m4-6v4"/></svg>
-          </button>
-        </div>
-        <div v-else class="empty-hint" role="status">
-          <strong>未找到相关频道</strong><p>试试其他名称或切换分类。</p>
-          <button v-if="searchQuery" class="text-button" type="button" @click="clearSearch">清空搜索</button>
-        </div>
-        <details v-if="activeSourceLabel" class="source-info">
-          <summary>频道来源</summary>
-          <p :title="activeSourceUrl">{{ activeSourceLabel }} · {{ channels.length }} 频道</p>
-        </details>
-      </section>
-    </main>
+          <p v-if="storageWarning" class="storage-warning" role="status">设备存储不可用，收藏和历史仅在本次访问期间保留。</p>
+        </section>
+      </main>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
+import UiIcon from './components/UiIcon.vue'
+import { readLibrary, saveLibrary, toggleFavorite, addHistory, selectLibraryChannels } from './utils/library.js'
 import Player from './components/Player.vue'
 import ChannelLogo from './components/ChannelLogo.vue'
 
@@ -307,7 +335,7 @@ const displayChannels = computed(() => [...filteredChannels.value].sort((a, b) =
 ))
 
 /* UI-only state. Never changes the selected stream or player lifecycle. */
-const pinPlayer = ref(true)
+const pinPlayer = ref(false)
 const playerStatus = ref('loading')
 const searchInput = ref(null)
 const playerStatusLabel = computed(() => ({
@@ -346,5 +374,97 @@ const visibleCategories = computed(() => categoryCounts.value.other
   ? [...categories, { label: '其他', value: 'other' }]
   : categories
 )
+
+
+/* Local presentation library: no stream URLs, credentials or account data are stored. */
+const activeView = ref('watch')
+const navItems = [
+  { id: 'watch', label: '观看', icon: 'play' },
+  { id: 'channels', label: '频道', icon: 'grid' },
+  { id: 'favorites', label: '收藏', icon: 'heart' },
+  { id: 'history', label: '历史', icon: 'history' }
+]
+const views = {
+  watch: { title: '探索频道', eyebrow: 'DISCOVER' },
+  channels: { title: '全部频道', eyebrow: 'CHANNELS' },
+  favorites: { title: '我的收藏', eyebrow: 'FAVORITES' },
+  history: { title: '最近观看', eyebrow: 'HISTORY' }
+}
+const viewMeta = computed(() => views[activeView.value])
+const isCatalogView = computed(() => ['watch', 'channels'].includes(activeView.value))
+const playerSection = ref(null)
+const channelSection = ref(null)
+const confirmClearHistory = ref(false)
+const storageWarning = ref(false)
+let storage
+try { storage = window.localStorage } catch { storageWarning.value = true }
+const initialLibrary = readLibrary(storage)
+const favorites = ref(initialLibrary.favorites)
+const history = ref(initialLibrary.history)
+if (initialLibrary.unavailable) storageWarning.value = true
+function channelId(channel) { return normalizeChannelKey(channel.name) }
+function persistLibrary() {
+  storageWarning.value = !saveLibrary(storage, { favorites: favorites.value, history: history.value })
+}
+function isFavorite(channel) { return favorites.value.includes(channelId(channel)) }
+function toggleSaved(channel) {
+  favorites.value = toggleFavorite(favorites.value, channelId(channel))
+  persistLibrary()
+}
+let lastRecordedId = null
+function recordPlayback(event) {
+  const channel = currentChannel.value
+  if (!channel || event.target?.tagName !== 'VIDEO' || event.currentTarget?.dataset.channelId !== channelId(channel)) return
+  const id = channelId(channel)
+  if (lastRecordedId === id) return
+  lastRecordedId = id
+  history.value = addHistory(history.value, id)
+  persistLibrary()
+}
+function clearHistory() {
+  history.value = []
+  confirmClearHistory.value = false
+  persistLibrary()
+}
+const visibleChannels = computed(() => {
+  if (isCatalogView.value) return displayChannels.value
+  const matched = channels.value.filter(ch => matchesSearch(ch, searchQuery.value, displayName(ch.name)))
+  return selectLibraryChannels(matched, activeView.value === 'favorites' ? favorites.value : history.value.map(row => row.id), channelId)
+})
+const emptyTitle = computed(() => searchQuery.value ? '未找到频道' : activeView.value === 'favorites' ? '收藏夹还是空的' : activeView.value === 'history' ? '暂无观看记录' : '暂无频道')
+const emptyDescription = computed(() => searchQuery.value ? '试试其他频道名称。' : activeView.value === 'favorites' ? '点击频道右上角的爱心，收藏喜欢的节目频道。' : activeView.value === 'history' ? '频道开始播放后，会自动出现在这里。' : '尝试切换分类或重新加载。')
+function historyLabel(channel) {
+  const row = history.value.find(item => item.id === channelId(channel))
+  if (!row) return categoryLabel(channel.category)
+  const date = new Date(row.at)
+  return new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(date)
+}
+function scrollToSection(element) {
+  if (!element) return
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  element.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+}
+async function navigate(view) {
+  activeView.value = view
+  activeCategory.value = 'all'
+  searchQuery.value = ''
+  confirmClearHistory.value = false
+  await nextTick()
+  if (view === 'watch') scrollToSection(playerSection.value)
+  else scrollToSection(channelSection.value)
+}
+async function openSearch() {
+  await navigate('channels')
+  searchInput.value?.focus({ preventScroll: true })
+}
+async function selectChannel(channel) {
+  if (currentChannel.value?.url !== channel.url) {
+    lastRecordedId = null
+    playerStatus.value = 'loading'
+  }
+  playChannel(channel)
+  await nextTick()
+  if (window.matchMedia('(max-width: 1099px)').matches) scrollToSection(playerSection.value)
+}
 
 </script>
