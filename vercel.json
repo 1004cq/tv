@@ -3,7 +3,7 @@
   "buildCommand": "npm run build",
   "framework": "vite",
   "outputDirectory": "dist",
-  "regions": ["hnd1"],
+  "regions": ["hkg1"],
   "functions": {
     "api/playlist.js": { "maxDuration": 60 },
     "api/proxy.js": { "maxDuration": 60 }
