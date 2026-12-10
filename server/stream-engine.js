@@ -40,7 +40,6 @@ export function extractSources(text) {
     if (!inChannel) continue
     if (line.startsWith('#EXTBURL:')) line = line.slice(9).trim()
     else if (!line || line.startsWith('#')) continue
-    else inChannel = false
     try { const u = parseTarget(line); result.set(digest(u.href), { id: digest(u.href), url: u.href, origin: u.origin }) } catch { /* malformed input */ }
   }
   return [...result.values()]

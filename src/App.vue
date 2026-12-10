@@ -128,6 +128,7 @@ import { ref, computed, onMounted, nextTick } from 'vue'
 import UiIcon from './components/UiIcon.vue'
 import { readLibrary, saveLibrary, toggleFavorite, addHistory, selectLibraryChannels } from './utils/library.js'
 import Player from './components/Player.vue'
+import { readChannelRecords, eligibleChannelUrls } from './utils/channelIdentity.js'
 import ChannelLogo from './components/ChannelLogo.vue'
 
 const channels = ref([])
@@ -234,60 +235,18 @@ function normalizeChannelKey(name = '') {
 }
 
 function parseM3U(content) {
-  const lines = content.split('\n')
-  const result = []
   const seen = new Map()
-  let currentName = ''
-  let currentGroup = ''
-  let backups = []
-
-  for (const line of lines) {
-    const trimmed = line.trim()
-    if (trimmed.startsWith('#EXTINF:')) {
-      const nameMatch = trimmed.match(/,([^,]+)$/)
-      currentName = nameMatch ? nameMatch[1].trim() : '未知频道'
-      const groupMatch = trimmed.match(/group-title="([^"]*)"/i)
-      currentGroup = groupMatch ? groupMatch[1].trim() : ''
-      backups = []
-    } else if (trimmed.startsWith('#EXTBURL:')) {
-      const backup = trimmed.slice('#EXTBURL:'.length).trim()
-      if (backup.includes('.m3u8')) backups.push(backup)
-    } else if (trimmed && !trimmed.startsWith('#')) {
-      if (
-        currentName &&
-        trimmed.includes('.m3u8') &&
-        !isMetaChannel(currentName, currentGroup)
-      ) {
-        const key = normalizeChannelKey(currentName)
-        const existing = seen.get(key)
-        if (existing) {
-          if (trimmed !== existing.url && !existing.backups.includes(trimmed)) {
-            existing.backups.push(trimmed)
-          }
-          for (const b of backups) {
-            if (b !== existing.url && !existing.backups.includes(b)) {
-              existing.backups.push(b)
-            }
-          }
-        } else {
-          const category = classifyChannel(currentName, currentGroup)
-          const item = {
-            name: currentName,
-            url: trimmed,
-            backups: [...backups],
-            group: currentGroup,
-            category
-          }
-          seen.set(key, item)
-          result.push(item)
-        }
-      }
-      currentName = ''
-      currentGroup = ''
-      backups = []
-    }
+  for (const row of readChannelRecords(content)) {
+    if (!row.name || isMetaChannel(row.name,row.group)) continue
+    const urls=eligibleChannelUrls(row)
+    if (!urls.length) continue
+    const key=normalizeChannelKey(row.name)
+    const existing=seen.get(key)
+    if(existing){
+      for(const url of urls)if(url!==existing.url&&!existing.backups.includes(url))existing.backups.push(url)
+    }else seen.set(key,{name:row.name,url:urls[0],backups:urls.slice(1),group:row.group,category:classifyChannel(row.name,row.group)})
   }
-  return result
+  return [...seen.values()]
 }
 
 const filteredChannels = computed(() => {

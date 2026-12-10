@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readChannelRecords, eligibleChannelUrls, matchesChannelIdentity } from '../src/utils/channelIdentity.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -90,34 +91,12 @@ async function fetchText(url, timeoutMs = FETCH_TIMEOUT_MS) {
 }
 
 function parseM3U(content, sourceName) {
-  const lines = content.split(/\r?\n/)
-  const channels = []
-  let name = ''
-  let group = ''
-
-  for (const line of lines) {
-    const t = line.trim()
-    if (t.startsWith('#EXTINF:')) {
-      name = t.match(/,(.+)$/)?.[1]?.trim() || '未知'
-      group = t.match(/group-title="([^"]*)"/i)?.[1]?.trim() || ''
-    } else if (t && !t.startsWith('#') && /\.m3u8(\?|$)/i.test(t)) {
-      const cleaned = cleanName(name)
-      const isMeta =
-        /更新时间|update\s*time|必看说明|已过期|IP数超限|有疑问|添加微信|微信leo/i.test(
-          `${group} ${name}`
-        ) || /^\d{8}([_\s-]?\d{2}:\d{2})?$/.test(String(name).trim())
-      if (cleaned && !isMeta) {
-        channels.push({
-          name: cleaned,
-          key: dedupeKey(cleaned),
-          url: t,
-          group,
-          source: sourceName
-        })
-      }
-      name = ''
-      group = ''
-    }
+  const channels=[]
+  for(const row of readChannelRecords(content)){
+    const cleaned=cleanName(row.name)
+    const isMeta=/更新时间|update\s*time|必看说明|已过期|IP数超限|有疑问|添加微信|微信leo/i.test(row.group+' '+row.name)||/^\d{8}([_\s-]?\d{2}:\d{2})?$/.test(row.name)
+    if(!cleaned||isMeta)continue
+    for(const url of eligibleChannelUrls({...row,name:cleaned}))channels.push({name:cleaned,key:dedupeKey(cleaned),url,group:row.group,source:sourceName})
   }
   return channels
 }
@@ -278,7 +257,7 @@ async function main() {
   const best = []
   for (const entry of entries) {
     const results = (byChannel.get(entry.key) || [])
-      .filter((r) => r.ok)
+      .filter((r) => r.ok && matchesChannelIdentity(entry.name,r.url))
       .sort((a, b) => a.time - b.time)
     if (!results.length) continue
     best.push({
