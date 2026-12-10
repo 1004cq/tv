@@ -1,0 +1,11 @@
+# CQ TV stream diagnostics
+
+The proxy retains the approved-origin manifest, exact origin matching, DNS/IP pinning, redirect validation and response limits. No new origins are approved. Initial, redirect, manifest dependency, DNS and upstream HTTP failures have distinct X-CQ-Error-Code headers. Transport and invalid-manifest failures are separately labeled. The response never exposes blocked dependency URLs or credentials. Server logs use the event cq-stream-diagnostic and normalized origin only; initial unapproved requests are not logged by this helper. Platform access logs may still contain request URLs: restrict log access and never publish raw logs.
+
+Examples: redirect-origin-denied, manifest-origin-denied, initial-origin-denied, dns-address-denied, upstream-http, invalid-manifest, upstream-transport. HLS playlists with unauthorized dependencies still fail closed. No attempt is made to bypass access controls or revive expired signed URLs.
+
+The audit samples across distinct approved origins first and rotates daily. Run targeted local diagnostics using PROXY_ORIGIN_MODE=manifest node scripts/audit-origins.js --probe --limit 10 --origin https://media.example.com (replace with an approved origin; repeat --origin as needed). Reports include dependency kinds and pendingDependencies for discovered unapproved origins; these are advisory candidates only, not a persistent runtime queue. Runtime logs provide separate operational evidence. No automatic changes to policy or generated playlists. Retain the prior advisory health fallback restrictions.
+
+The player skips additional application-level retries for known terminal rejection/invalid manifest on hls.js fatal network errors, tries existing backups in order, and bounds media recovery. Native HLS keeps its generic error behavior and cleans up old listeners. Session-local failed-channel labels are cleared on actual playback; no permanent health classification from one user's failure. Underlying hls.js retry policy remains unchanged.
+
+Unit tests exercise mock upstream behavior and policy boundaries. Real upstream health, browser playback and Vercel logs must be checked separately. Do not approve unknown dependencies solely on the basis of a redirect or manifest. WAF and cost controls remain necessary.
