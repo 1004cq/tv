@@ -1,10 +1,11 @@
-/** CQ TV v2.4: fixed catalog discovery → approved-only HLS checks → guarded publication. */
+/** CQ TV v2.4.1: fixed catalog discovery → approved-only HLS checks → channel-level updates. */
 import { readFile,writeFile,rename } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SOURCES } from './source-catalog.js'
 import { getOriginPolicy } from './origin-policy.js'
-import { fetchCatalog,collectCandidates,planProbes,probeCandidate,selectHealthy,publicationGate,previousKeys,renderPlaylist,buildReport } from './source-engine.js'
+import { fetchCatalog,collectCandidates,probeCandidate,renderPlaylist,buildReport } from './source-engine.js'
+import { planIncrementalProbes,mergeIncremental } from './incremental-source.js'
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')
 const output=path.join(root,'best.m3u'), reportPath=path.join(root,'source-audit.json')
@@ -31,15 +32,15 @@ async function main(){
     try{const text=await fetchCatalog(source);catalogs.push({name:source.name,text});catalogStatus.push({name:source.name,status:'loaded'})}
     catch{catalogStatus.push({name:source.name,status:'unavailable'})}
   }
-  const inventory=collectCandidates(catalogs,policy)
   let previous='',previousHealth=new Map()
   try{previous=await readFile(output,'utf8')}catch(e){if(e.code!=='ENOENT')throw e}
   try{const old=JSON.parse(await readFile(reportPath,'utf8'));if(old.policy===policy.fingerprint&&Array.isArray(old.health))previousHealth=new Map(old.health.filter(r=>r&&typeof r.id==='string').map(r=>[r.id,r]))}catch{}
-  const jobs=discover?[]:planProbes(inventory.entries,{...config,previousKeys:previousKeys(previous)})
+  const inventory=collectCandidates([...catalogs,{name:'previous-playlist',text:previous}],policy)
+  const jobs=discover||!catalogs.length?[]:planIncrementalProbes(inventory.entries,previous,{...config,rotation:Math.floor(Date.now()/86400000)})
   const results=await pool(jobs,config.concurrency,job=>probeCandidate(job,policy,{previous:previousHealth.get(job.id)}))
-  const next=selectHealthy(results,config)
-  const gate={...publicationGate(previous,next,0.5),discoverOnly:discover} // 0.5 not 0.65: old list has 86 channels with no approved-origin candidate, so max retainable is 110/196 (0.56); 0.65 needs 128 and can never pass
-  if(discover)gate.publish=false
+  const {channels:next,publication}=mergeIncremental(previous,inventory,results,policy,config)
+  const gate={...publication,discoverOnly:discover}
+  if(discover||!catalogs.length){gate.publish=false;gate.reason=discover?'discover-only':'no-catalogs'}
   const report=buildReport(inventory,results,policy,catalogStatus,gate)
   await atomic(reportPath,JSON.stringify(report,null,2)+'\n')
   if(gate.publish)await atomic(output,renderPlaylist(next))

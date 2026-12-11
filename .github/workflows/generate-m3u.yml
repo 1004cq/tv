@@ -12,6 +12,10 @@ on:
         options: [discover, generate]
         default: generate
 
+concurrency:
+  group: cq-tv-playlist-main
+  cancel-in-progress: false
+
 jobs:
   generate:
     if: github.ref == 'refs/heads/main'

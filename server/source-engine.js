@@ -16,10 +16,10 @@ export function canonicalName(name) {
   if(id)return 'CCTV'+id.toUpperCase()
   return clean.replace(/\s*[(]\s*(?:FHD|UHD|HD|SD|4K|8K|1080p|720p|超清|高清|标清|蓝光)\s*[)]/gi,'').replace(/\s+(?:FHD|UHD|HD|SD|4K|8K|1080p|720p|超清|高清|标清|蓝光)$/i,'').replace(/\s+/g,' ').trim()
 }
-const channelKey=name=>canonicalName(name).toLowerCase().replace(/[\s\-_.]/g,'')
+export const channelKey=name=>canonicalName(name).toLowerCase().replace(/[\s\-_.]/g,'')
 function safeMetadata(s){return String(s||'').replace(/[\x00-\x1f\x7f",]/g,' ').trim().slice(0,160)}
 function isMeta(name,group){return /更新时间|update\s*time|必看说明|已过期|IP数超限|有疑问|添加微信|微信leo/i.test(group+' '+name)||/^\d{8}([_\s-]?\d{2}:\d{2})?$/.test(name)}
-function publicCandidate(value) {
+export function publicCandidate(value) {
   try {
     const u=parseTarget(value)
     const host=u.hostname.replace(/^\[|\]$/g,'')
