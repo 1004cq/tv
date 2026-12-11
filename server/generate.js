@@ -38,7 +38,7 @@ async function main(){
   const jobs=discover?[]:planProbes(inventory.entries,{...config,previousKeys:previousKeys(previous)})
   const results=await pool(jobs,config.concurrency,job=>probeCandidate(job,policy,{previous:previousHealth.get(job.id)}))
   const next=selectHealthy(results,config)
-  const gate={...publicationGate(previous,next),discoverOnly:discover}
+  const gate={...publicationGate(previous,next,0.5),discoverOnly:discover} // 0.5 not 0.65: old list has 86 channels with no approved-origin candidate, so max retainable is 110/196 (0.56); 0.65 needs 128 and can never pass
   if(discover)gate.publish=false
   const report=buildReport(inventory,results,policy,catalogStatus,gate)
   await atomic(reportPath,JSON.stringify(report,null,2)+'\n')

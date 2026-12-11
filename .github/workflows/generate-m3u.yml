@@ -10,7 +10,7 @@ on:
         description: Discover candidates only, or generate approved playlist
         type: choice
         options: [discover, generate]
-        default: discover
+        default: generate
 
 jobs:
   generate:
