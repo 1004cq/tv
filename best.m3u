@@ -1,38 +1,48 @@
 #EXTM3U
-#EXT-X-TV-CHANNELS: 213
+#EXT-X-TV-CHANNELS: 218
 #EXTINF:-1 tvg-name="CCTV1" group-title="央视频道",CCTV1
-http://sagrad.org:8181/3m1080p/cctv1.m3u8
-#EXTBURL:http://198.204.228.26/live/cctv1hd.m3u8
+http://198.204.228.26/live/cctv1hd.m3u8
 #EXTBURL:http://192.151.150.154/live/cctv1hd.m3u8
+#EXTBURL:http://sagrad.org:8181/3m1080p/cctv1.m3u8
 #EXTINF:-1 tvg-name="CCTV2" group-title="中国大陆 · 央视",CCTV2
-http://69.30.245.50/live/cctv2.m3u8
-#EXTBURL:http://198.204.228.26/live/cctv2hd.m3u8
+http://198.204.228.26/live/cctv2hd.m3u8
 #EXTBURL:http://173.208.212.130:8181/720p/cctv2.m3u8
-#EXTBURL:http://sagrad.org:8181/3m1080p/cctv2.m3u8
 #EXTBURL:http://173.208.234.146/live/cctv2.m3u8
+#EXTBURL:http://69.30.245.50/live/cctv2.m3u8
+#EXTBURL:http://sagrad.org:8181/3m1080p/cctv2.m3u8
+#EXTBURL:http://192.151.150.154/live/cctv2hd.m3u8
 #EXTINF:-1 tvg-name="CCTV6" group-title="中国大陆 · 影视",CCTV6
-http://69.30.245.50/live/cctv6.m3u8
+http://198.204.228.26/live/cctv6hd.m3u8
+#EXTBURL:http://69.30.245.50/live/cctv6.m3u8
+#EXTBURL:http://173.208.234.146/live/cctv6.m3u8
 #EXTBURL:http://sagrad.org:8181/3m1080p/cctv6.m3u8
 #EXTBURL:http://198.204.240.250:82/live/cctv6.m3u8
-#EXTBURL:http://173.208.234.146/live/cctv6.m3u8
-#EXTBURL:http://198.204.228.26/live/cctv6hd.m3u8
+#EXTBURL:http://192.151.150.154/live/cctv6hd.m3u8
 #EXTINF:-1 tvg-name="CCTV8" group-title="中国大陆 · 央视",CCTV8
-http://69.30.245.50/live/cctv8.m3u8
-#EXTBURL:http://sagrad.org:8181/3m1080p/cctv8.m3u8
-#EXTBURL:http://198.204.228.26/live/cctv8hd.m3u8
+http://192.151.150.154/live/cctv8hd.m3u8
+#EXTBURL:http://69.30.245.50/live/cctv8.m3u8
 #EXTBURL:http://173.208.234.146/live/cctv8.m3u8
-#EXTBURL:http://192.151.150.154/live/cctv8hd.m3u8
+#EXTBURL:http://198.204.228.26/live/cctv8hd.m3u8
+#EXTBURL:http://sagrad.org:8181/3m1080p/cctv8.m3u8
+#EXTBURL:http://173.208.212.130:8181/720p/cctv8.m3u8
 #EXTINF:-1 tvg-name="CCTV14" group-title="央视频道",CCTV14
-http://192.151.150.154/live/cctv14hd.m3u8
-#EXTBURL:http://198.204.228.26/live/cctv14hd.m3u8
-#EXTBURL:http://173.208.234.146/live/cctv14.m3u8
+http://198.204.228.26/live/cctv14hd.m3u8
 #EXTBURL:http://173.208.212.130:8181/720p/cctv14.m3u8
+#EXTBURL:http://173.208.234.146/live/cctv14.m3u8
+#EXTBURL:http://192.151.150.154/live/cctv14hd.m3u8
 #EXTBURL:http://sagrad.org:8181/3m1080p/cctv14.m3u8
+#EXTBURL:http://107.150.60.122/live/cctv14hd.m3u8
 #EXTINF:-1 tvg-name="CCTV15" group-title="央视频道",CCTV15
-http://173.208.234.146/live/cctv15.m3u8
-#EXTBURL:http://198.204.228.26/live/cctv15hd.m3u8
+http://198.204.228.26/live/cctv15hd.m3u8
 #EXTBURL:http://192.151.150.154/live/cctv15hd.m3u8
+#EXTBURL:http://173.208.234.146/live/cctv15.m3u8
 #EXTBURL:http://sagrad.org:8181/3m1080p/cctv15.m3u8
+#EXTBURL:http://173.208.212.130:8181/1080p/cctv15.m3u8
+#EXTBURL:http://173.208.212.130:8181/720p/cctv15.m3u8
+#EXTINF:-1 tvg-name="CCTV12" group-title="央视频道",CCTV12
+http://74.91.26.218:82/live/cctv12hd.m3u8
+#EXTINF:-1 tvg-name="CCTV16" group-title="央视频道",CCTV16
+http://107.150.60.122/live/cctv16hd.m3u8
 #EXTINF:-1 tvg-name="CCTV Kunnamkulam [Not 24/7]" group-title="中国大陆 · 央视",CCTV Kunnamkulam [Not 24/7]
 https://96vd9q4kyxq7-hls-live.5centscdn.com/livestream/f25aeb3e9210967d546a077de6e105e4.sdp/chunks.m3u8
 #EXTINF:-1 tvg-name="CCTV+ 2 (600p) [Not 24/7]" group-title="News",CCTV+ 2 (600p) [Not 24/7]
@@ -41,7 +51,7 @@ https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8
 http://107.150.60.122/live/cctv4k.m3u8
 #EXTINF:-1 tvg-name="CCTV8K" group-title="央视频道",CCTV8K
 http://192.151.150.154/live/cctv8k.m3u8
-#EXTBURL:http://198.204.240.250:82/live/cctv8k.m3u8
+#EXTBURL:http://107.150.60.122/live/cctv8k.m3u8
 #EXTINF:-1 tvg-name="CGTN" group-title="中国大陆 · 央视",CGTN
 https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8
 #EXTINF:-1 tvg-name="CGTN Arabic" group-title="中国大陆 · 央视",CGTN Arabic
@@ -60,119 +70,107 @@ https://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8
 https://0472.org/hls/cgtna.m3u8
 #EXTINF:-1 tvg-name="CGTN西语" group-title="中国大陆 · 央视",CGTN西语
 https://0472.org/hls/cgtnx.m3u8
+#EXTINF:-1 tvg-name="CGTN英语" group-title="中国大陆 · 央视",CGTN英语
+https://english-livebkali.cgtn.com/live/encgtn_0.m3u8
 #EXTINF:-1 tvg-name="安徽卫视" group-title="中国大陆 · 卫视",安徽卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ahwshd
-#EXTBURL:https://piccpndks.v.kcdnvip.com/audio/anhui_2/index.m3u8
 #EXTBURL:http://49.87.154.246:85/tsfile/live/0130_1.m3u8?key=txiptv
 #EXTBURL:http://221.226.51.220:50081/newlive/live/hls/36/live.m3u8
-#EXTBURL:http://gmxw.7766.org:808/hls/40/index.m3u8
+#EXTBURL:https://piccpndks.v.kcdnvip.com/audio/anhui_2/index.m3u8
 #EXTINF:-1 tvg-name="北京卫视" group-title="中国大陆 · 卫视",北京卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=bjwshd
-#EXTBURL:http://107.150.60.122/live/bjwshd.m3u8
-#EXTBURL:http://173.208.212.130:8181/720p/bjwshd.m3u8
+#EXTBURL:http://192.151.150.154/live/bjwshd.m3u8
 #EXTINF:-1 tvg-name="兵团卫视" group-title="卫视频道",兵团卫视
 http://183.11.239.36:808/hls/7/index.m3u8
-#EXTBURL:http://107.150.60.122/live/btws.m3u8
 #EXTINF:-1 tvg-name="重庆卫视" group-title="中国大陆 · 卫视",重庆卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd
-#EXTBURL:http://61.136.172.236:9901/tsfile/live/0142_1.m3u8
 #EXTBURL:http://222.169.85.8:9901/tsfile/live/0142_1.m3u8
-#EXTBURL:http://173.208.212.130:8181/1080p/cqwshd.m3u8
+#EXTBURL:http://61.136.172.236:9901/tsfile/live/0142_1.m3u8
 #EXTINF:-1 tvg-name="东方卫视4K" group-title="卫视频道",东方卫视4K
 https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 #EXTINF:-1 tvg-name="东南卫视" group-title="中国大陆 · 卫视",东南卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd
+#EXTBURL:http://107.150.60.122/live/dnwshd.m3u8
 #EXTBURL:http://221.226.51.220:50081/newlive/live/hls/20/live.m3u8
 #EXTBURL:http://61.136.172.236:9901/tsfile/live/0137_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTBURL:http://192.151.150.154/live/dnwshd.m3u8
 #EXTINF:-1 tvg-name="广西卫视" group-title="中国大陆 · 卫视",广西卫视
-http://61.136.172.236:9901/tsfile/live/0113_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTBURL:https://hlscdn.liangtv.cn/live/0c4ef3a44b934cacb8b47121dfada66c/d7e04258157b480dae53883cc6f8123b.m3u8
+https://hlscdn.liangtv.cn/live/0c4ef3a44b934cacb8b47121dfada66c/d7e04258157b480dae53883cc6f8123b.m3u8
 #EXTBURL:https://piccpndks.v.kcdnvip.com/audio/guangxi_2/index.m3u8
+#EXTBURL:http://61.136.172.236:9901/tsfile/live/0113_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTBURL:http://61.136.172.236:9901/tsfile/live/0113_1.m3u8
 #EXTINF:-1 tvg-name="贵州卫视" group-title="中国大陆 · 卫视",贵州卫视
 https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708850.m3u8
-#EXTBURL:http://107.150.60.122/live/gzwshd.m3u8
 #EXTBURL:http://61.136.172.236:9901/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTBURL:http://173.208.212.130:8181/1080p/gzwshd.m3u8
 #EXTBURL:http://61.136.172.236:9901/tsfile/live/0120_1.m3u8
 #EXTINF:-1 tvg-name="海南卫视" group-title="卫视频道",海南卫视
 https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708822.m3u8
-#EXTBURL:http://110.72.84.47:808/hls/1/index.m3u8
-#EXTBURL:http://110.72.84.64:808/hls/1/index.m3u8
 #EXTBURL:http://183.11.239.36:808/hls/124/index.m3u8
-#EXTINF:-1 tvg-name="海峡卫视" group-title="卫视频道",海峡卫视
-http://183.250.156.180:9999/newlive/live/hls/27/live.m3u8
+#EXTBURL:http://110.72.84.64:808/hls/1/index.m3u8
 #EXTINF:-1 tvg-name="河北卫视" group-title="卫视频道",河北卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hewshd
 #EXTBURL:https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476920.m3u8
 #EXTBURL:http://61.136.172.236:9901/tsfile/live/0117_1.m3u8
 #EXTINF:-1 tvg-name="黑龙江卫视" group-title="中国大陆 · 卫视",黑龙江卫视
-http://218.13.139.26:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTBURL:http://107.150.60.122/live/hljwshd.m3u8
+http://58.56.162.102:4466/newlive/live/hls/27/live.m3u8
 #EXTBURL:http://218.13.170.98:9901/tsfile/live/1006_1.m3u8
-#EXTBURL:http://221.226.51.220:50081/newlive/live/hls/31/live.m3u8
-#EXTBURL:http://58.56.162.102:4466/newlive/live/hls/27/live.m3u8
+#EXTBURL:http://218.13.139.26:9901/tsfile/live/0143_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-name="辽宁卫视" group-title="中国大陆 · 卫视",辽宁卫视
 http://61.136.172.236:9901/tsfile/live/0121_1.m3u8
-#EXTBURL:http://107.150.60.122/live/lnwshd.m3u8
 #EXTBURL:https://piccpndks.v.kcdnvip.com/audio/liaoning_2/index.m3u8
 #EXTINF:-1 tvg-name="南方卫视" group-title="卫视频道",南方卫视
 http://120.237.39.10:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTBURL:http://120.198.95.220:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&down=1
 #EXTINF:-1 tvg-name="农林卫视" group-title="卫视频道",农林卫视
-http://110.72.84.47:808/hls/18/index.m3u8
-#EXTBURL:http://110.72.84.64:808/hls/18/index.m3u8
+http://107.150.60.122/live/snnl.m3u8
 #EXTBURL:http://173.208.212.130:8181/1080p/snnl.m3u8
-#EXTBURL:http://107.150.60.122/live/snnl.m3u8
-#EXTBURL:http://sagrad.org:8181/3m1080p/snnl.m3u8
 #EXTBURL:http://192.151.150.154/live/snnl.m3u8
+#EXTBURL:http://sagrad.org:8181/3m1080p/snnl.m3u8
+#EXTBURL:http://173.208.212.130:8181/720p/snnl.m3u8
+#EXTBURL:http://110.72.84.64:808/hls/18/index.m3u8
 #EXTINF:-1 tvg-name="人间卫视" group-title="中国大陆 · 卫视",人间卫视
 http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u8
 #EXTBURL:https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 #EXTINF:-1 tvg-name="厦门卫视" group-title="福建",厦门卫视
-http://221.226.51.220:50081/newlive/live/hls/28/live.m3u8
-#EXTBURL:http://198.204.228.26/live/xmws.m3u8
-#EXTBURL:http://183.11.239.36:808/hls/17/index.m3u8
+http://183.11.239.36:808/hls/17/index.m3u8
+#EXTBURL:http://192.151.150.154/live/xmws.m3u8
+#EXTBURL:http://221.226.51.220:50081/newlive/live/hls/28/live.m3u8
 #EXTBURL:http://8.138.7.223/so/tool/live/20261201111421_00019.m3u8
-#EXTBURL:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xmws
 #EXTINF:-1 tvg-name="山东卫视" group-title="中国大陆 · 卫视",山东卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sdwshd
-#EXTBURL:http://107.150.60.122/live/sdwshd.m3u8
 #EXTBURL:http://222.169.85.8:9901/tsfile/live/0131_1.m3u8
-#EXTBURL:http://221.226.51.220:50081/newlive/live/hls/34/live.m3u8
 #EXTBURL:http://218.13.139.26:9901/tsfile/live/0131_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTBURL:http://221.226.51.220:50081/newlive/live/hls/34/live.m3u8
 #EXTBURL:http://61.136.172.236:9901/tsfile/live/0131_1.m3u8
 #EXTINF:-1 tvg-name="陕西卫视" group-title="中国大陆 · 卫视",陕西卫视
-http://173.208.212.130:8181/1080p/snwshd.m3u8
-#EXTBURL:http://stream.snrtv.com/sxbc-star-advxZ0.m3u8
+http://stream.snrtv.com/sxbc-star-advxZ0.m3u8
 #EXTBURL:http://stream.snrtv.com/sxbc-star-rAFKP3.m3u8
-#EXTBURL:http://stream.snrtv.com/sxbc-star-elnuK8.m3u8
 #EXTINF:-1 tvg-name="上海卫视" group-title="中国大陆 · 卫视",上海卫视
 http://222.169.85.8:9901/tsfile/live/0018_1.m3u8
 #EXTINF:-1 tvg-name="天津卫视" group-title="中国大陆 · 卫视",天津卫视
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd
 #EXTBURL:http://222.169.85.8:9901/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTBURL:http://107.150.60.122/live/tjwshd.m3u8
 #EXTBURL:https://piccpndks.v.kcdnvip.com/audio/tianjin_2/index.m3u8
 #EXTINF:-1 tvg-name="香港卫视" group-title="卫视频道",香港卫视
-https://piccpndali.v.myalicdn.com/audio/xianggangweishi_2.m3u8
-#EXTBURL:https://piccpndks.v.kcdnvip.com/audio/xianggangweishi_2.m3u8
+https://piccpndks.v.kcdnvip.com/audio/xianggangweishi_2.m3u8
+#EXTBURL:https://piccpndali.v.myalicdn.com/audio/xianggangweishi_2.m3u8
 #EXTBURL:https://epg.pw/stream/ad0b854c8dbe94e0e45c618aa5a6da822e8437f77ae84fdf6718423015495aaa.m3u8
 #EXTINF:-1 tvg-name="延边卫视" group-title="中国大陆 · 卫视",延边卫视
-http://stream2.jlntv.cn/jlyb/sd/live.m3u8
-#EXTBURL:https://srs.iyb983.cn/video/CYS/index.m3u8
+https://srs.iyb983.cn/video/CYS/index.m3u8
+#EXTBURL:http://stream2.jlntv.cn/jlyb/sd/live.m3u8
 #EXTBURL:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
 #EXTBURL:https://stream2.jlntv.cn/jlyb/sd/live.m3u8
+#EXTBURL:http://gmxw.7766.org:808/hls/15/index.m3u8
 #EXTINF:-1 tvg-name="云南卫视" group-title="中国大陆 · 卫视",云南卫视
-http://120.198.95.220:9901/tsfile/live/1007_1.m3u8?key=txiptv
-#EXTBURL:http://36.136.38.87:9901/tsfile/live/0119_1.m3u8?key=txiptv&playlive=1&authid=0
+http://36.136.38.87:9901/tsfile/live/0119_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTBURL:http://120.198.95.220:9901/tsfile/live/1007_1.m3u8?key=txiptv
 #EXTINF:-1 tvg-name="浙江卫视" group-title="中国大陆 · 卫视",浙江卫视
 http://61.143.43.2:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTBURL:http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
-#EXTBURL:https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
-#EXTBURL:http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1797372330-8586dfed64ff35ed079ab9a3f6a9eeb3-0-f964fb87bfcd87073690aacbcca0ae48
-#EXTBURL:http://107.150.60.122/live/zjwshd.m3u8
 #EXTBURL:http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8
+#EXTBURL:http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
+#EXTBURL:http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1797426335-396ccf0fdfc9f57cd4622e07427daf2f-0-67cad63e58a3fc480cd9d5ef1a1bcf12
+#EXTBURL:https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?
+#EXTBURL:https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
 #EXTINF:-1 tvg-name=":24" group-title="国际 · 新闻",:24
 http://88.212.15.50/live/test_trojka_25p/playlist.m3u8
 #EXTINF:-1 tvg-name="¡OPA!" group-title="国际 · 综合",¡OPA!
@@ -181,15 +179,13 @@ https://5f1af61612fb5.streamlock.net/genteopa/videogenteopa_720p/playlist.m3u8
 https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/dee3e3af-2706-3e77-a952-91b99f6d1819/5711200/manifest.m3u8
 #EXTINF:-1 tvg-name="「CA」 TheShoppingChannel" group-title="购物",「CA」 TheShoppingChannel
 http://tscstreaming-lh.akamaihd.net/i/TSCLiveStreaming_1@91031/master.m3u8
-#EXTINF:-1 tvg-name="「RU」 ALKORQAPLUS" group-title="国际 · 综合",「RU」 ALKORQAPLUS
-http://32.shqiptv.org/korca/albplus/index.m3u8
 #EXTINF:-1 tvg-name="「RU」 GITV" group-title="英国 · 综合",「RU」 GITV
 http://hls-igi.cdnvideo.ru/igi/igi_hq/playlist.m3u8?zshijd
 #EXTINF:-1 tvg-name="「SG」亚洲新闻" group-title="国际 · 新闻",「SG」亚洲新闻
 http://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8?zshijd
 #EXTINF:-1 tvg-name="「US」 BloombergTV+2" group-title="国际 · 综合",「US」 BloombergTV+2
-https://liveprodusphoenixeast.akamaized.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8
-#EXTBURL:https://liveprodusphoenixeast.akamaized.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8?zshijd
+https://liveprodusphoenixeast.akamaized.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8?zshijd
+#EXTBURL:https://liveprodusphoenixeast.akamaized.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8
 #EXTINF:-1 tvg-name="+MaisUm" group-title="国际 · 综合",+MaisUm
 https://stream.ichibansys.com:3230/hybrid/play.m3u8
 #EXTINF:-1 tvg-name="1+1 International" group-title="国际 · 综合",1+1 International
@@ -259,6 +255,18 @@ https://neotv.ottlive.co.in/gtcpunjabiusa/index.m3u8
 https://streamer12.vdn.dstreamone.net/carishowtime/showtime/chunks.m3u8
 #EXTINF:-1 tvg-name="Guada TV [Not 24/7]" group-title="国际 · 综合",Guada TV [Not 24/7]
 https://cloud.streamingconnect.tv/hls/guadatv/guadatv.m3u8
+#EXTINF:-1 tvg-name="HD365 TV" group-title="国际 · 综合",HD365 TV
+https://s2.netstreaming.eu/hd365.m3u8
+#EXTINF:-1 tvg-name="Heart Radio Aruba" group-title="音乐 · MV",Heart Radio Aruba
+https://live2.tensila.com/heart-v-1.heartar/hls/live/mystream.m3u8
+#EXTINF:-1 tvg-name="Heartland" group-title="国际 · 综合",Heartland
+https://2-fss-2.streamhoster.com/pl_120/201950-2724904-1/playlist.m3u8
+#EXTINF:-1 tvg-name="Hermanas Mirabal TV [Not 24/7]" group-title="国际 · 新闻",Hermanas Mirabal TV [Not 24/7]
+https://fox.hostlagarto.com:8081/hmtv/index.m3u8
+#EXTINF:-1 tvg-name="Hevizi TV" group-title="国际 · 综合",Hevizi TV
+https://cloudfront44.lexanetwork.com:1344/relay03/livestream003.sdp/playlist.m3u8
+#EXTINF:-1 tvg-name="HGPTV [Not 24/7]" group-title="国际 · 综合",HGPTV [Not 24/7]
+https://cdn-us-east-prod-ingest-infra-dacast-com.akamaized.net/8424fb7f-99a9-87ae-3861-f0620849d11c/source/index.m3u8
 #EXTINF:-1 tvg-name="Imperial Television" group-title="国际 · 综合",Imperial Television
 https://live-evg5.tv360.bitel.com.pe/bitel/imperialSRT/playlist.m3u8
 #EXTINF:-1 tvg-name="In Puii Mei (576p)" group-title="国际 · 综合",In Puii Mei (576p)
@@ -413,8 +421,6 @@ http://41.205.93.154/LA-UNE/index.m3u8
 https://183.giatvcdn.com/giatvplayout7/giatv-208429/playlist.m3u8
 #EXTINF:-1 tvg-name="La-X" group-title="音乐 · MV",La-X
 https://stream.eleden.com/livelax/ngrp:livelax_all/playlist.m3u8
-#EXTINF:-1 tvg-name="La7 Cinema" group-title="国际 · 综合",La7 Cinema
-http://102.129.186.182:81/la7d/index.m3u8
 #EXTINF:-1 tvg-name="Lacrosse TV" group-title="国际 · 体育",Lacrosse TV
 https://a-cdn.klowdtv.com/live2/lsn_720p/playlist.m3u8
 #EXTINF:-1 tvg-name="Laff More [Geo-blocked]" group-title="国际 · 综合",Laff More [Geo-blocked]
@@ -497,19 +503,17 @@ https://lotus.stingray.com/manifest/ose-107ads-montreal/samsungtvplus/master.m3u
 https://lotus.stingray.com/manifest/ose-155ads-montreal/samsungtvplus/master.m3u8
 #EXTINF:-1 tvg-name="Stingray Hot Country" group-title="音乐 · MV",Stingray Hot Country
 https://lotus.stingray.com/manifest/ose-108ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-name="CCTV+ 1 (600p) [Not 24/7]" group-title="News",CCTV+ 1 (600p) [Not 24/7]
-https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
-#EXTINF:-1 tvg-name="CGTN英语" group-title="中国大陆 · 央视",CGTN英语
-https://english-livebkali.cgtn.com/live/encgtn_0.m3u8
-#EXTINF:-1 tvg-name="HD365 TV" group-title="国际 · 综合",HD365 TV
-https://s2.netstreaming.eu/hd365.m3u8
-#EXTINF:-1 tvg-name="Heart Radio Aruba" group-title="音乐 · MV",Heart Radio Aruba
-https://live2.tensila.com/heart-v-1.heartar/hls/live/mystream.m3u8
-#EXTINF:-1 tvg-name="Heartland" group-title="国际 · 综合",Heartland
-https://2-fss-2.streamhoster.com/pl_120/201950-2724904-1/playlist.m3u8
-#EXTINF:-1 tvg-name="Hermanas Mirabal TV [Not 24/7]" group-title="国际 · 新闻",Hermanas Mirabal TV [Not 24/7]
-https://fox.hostlagarto.com:8081/hmtv/index.m3u8
-#EXTINF:-1 tvg-name="Hevizi TV" group-title="国际 · 综合",Hevizi TV
-https://cloudfront44.lexanetwork.com:1344/relay03/livestream003.sdp/playlist.m3u8
-#EXTINF:-1 tvg-name="HGPTV [Not 24/7]" group-title="国际 · 综合",HGPTV [Not 24/7]
-https://cdn-us-east-prod-ingest-infra-dacast-com.akamaized.net/8424fb7f-99a9-87ae-3861-f0620849d11c/source/index.m3u8
+#EXTINF:-1 tvg-name="CGTN英语 # Tier:A Score:10" group-title="央视频道",CGTN英语 # Tier:A Score:10
+http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8
+#EXTINF:-1 tvg-name="HBO 2 Latin America" group-title="国际 · 综合",HBO 2 Latin America
+http://45.171.64.30:6060/play/a00i/index.m3u8
+#EXTINF:-1 tvg-name="HBO 3 (Czech Republic)" group-title="国际 · 综合",HBO 3 (Czech Republic)
+http://88.212.15.50/live/test_hbo3_hd_hevc/playlist.m3u8
+#EXTINF:-1 tvg-name="HBO Family Latin America" group-title="国际 · 综合",HBO Family Latin America
+http://45.171.64.30:6060/play/a00k/index.m3u8
+#EXTINF:-1 tvg-name="HBO Latin America" group-title="国际 · 综合",HBO Latin America
+https://streaming.onnethn.com/HBO/playlist.m3u8
+#EXTINF:-1 tvg-name="Hechos Ecuador [Not 24/7]" group-title="国际 · 综合",Hechos Ecuador [Not 24/7]
+https://online.hechosecuador.com:5443/WebRTCApp/streams/hechosecuador.m3u8
+#EXTINF:-1 tvg-name="HGTV (Czech Republic)" group-title="国际 · 综合",HGTV (Czech Republic)
+http://88.212.15.50/live/test_hgtv_hevc_25p/playlist.m3u8
