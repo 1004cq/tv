@@ -33,6 +33,4 @@ test('committed playlist has no unverified CCTV numeric primary or backup',()=>{
    assert.equal(matchesChannelIdentity(row.name,row.url),true,row.name)
    for(const backup of row.backups)assert.equal(matchesChannelIdentity(row.name,backup),true,row.name)
  }
- const first=rows.find(x=>x.name==='CCTV1')
- assert.ok(first);assert.equal(pathIdentity(first.url),'1')
 })

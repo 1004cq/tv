@@ -74,6 +74,10 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
+      - name: Check playlist identity and approved origins before publishing
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'generate'
+        run: node scripts/check-playlist-publication.js
+
       - name: Commit only when content changed
         if: github.event_name != 'workflow_dispatch' || inputs.mode == 'generate'
         run: |
